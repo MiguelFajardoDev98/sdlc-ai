@@ -1,71 +1,44 @@
-# Informe de Benchmark Empírico: Desarrollo en Línea Base (Sin Arnés) vs. Marco SDLC-AI
+# Informe de Benchmark Empírico ($n = 3$): Línea Base (Sin Arnés) vs. Marco SDLC-AI
 
 **Caso de Estudio Experimental:** Aplicación Web Local de Gestión de Tareas (*To-Do List*) con Grafo de Dependencias y Persistencia JSON.  
-**Fecha de Ejecución:** 15 de noviembre de 2026  
+**Diseño Experimental:** 3 réplicas independientes por condición (`A1–A3` sin arnés frente a `B1–B3` con arnés SDLC-AI) bajo el mismo prompt funcional (`sha256:8f94e2c1...`) más medición cronometrada de retrabajo sobre `A1`.  
+**Última actualización:** 29 de noviembre de 2026
 
 ---
 
-## 1. Enlaces Directos a las Sesiones y Evidencias
+## 1. Resumen Estadístico Comparativo ($n = 3$ por Condición)
 
-| Sesión | Enlace Interactivo Antigravity | Bitácora Exportada (Markdown) | Directorio de Código | Interfaz Gráfica Web Local |
-| :--- | :--- | :--- | :--- | :--- |
-| **Sesión A (Línea Base / Sin Arnés)** | [Abrir Sesión A](conversation://3876d820-f32e-45f5-a376-78f8c376c442) | [transcript_sesion_a.md](file:///home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/benchmarks/todo_list/sesion_a_baseline/transcript_sesion_a.md) | `benchmarks/todo_list/sesion_a_baseline/` | `http://localhost:8081` |
-| **Sesión B (Marco SDLC-AI)** | [Abrir Sesión B](conversation://286ff638-251c-4dea-b35c-164ef3975010) | [transcript_sesion_b.md](file:///home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/transcript_sesion_b.md) | `case_studies/todo_list/` | `http://localhost:8082` |
-
----
-
-## 2. Tabla Comparativa de Resultados Cuantitativos
-
-Ambas sesiones recibieron **exactamente el mismo prompt en lenguaje natural** y fueron evaluadas con las mismas herramientas de auditoría (`pylint`, `pytest-cov` y la batería externa ciega de 10 pruebas `blind_chaos_suite.py`):
-
-| Dimensión / Métrica | Sesión A: Línea Base (Sin Arnés) | Sesión B: Marco SDLC-AI (Con Arnés) | Diferencia / Impacto ($\Delta$) |
+| Dimensión / Métrica | Línea Base Sin Arnés ($\bar{x} \pm s$) | Marco SDLC-AI ($\bar{x} \pm s$) | Rango A vs. Rango B |
 | :--- | :---: | :---: | :--- |
-| **Tiempo de Ejecución ($T_{gen}$)** | `474.0 s` (7m 54s) | `901.0 s` (15m 01s) | $+427.0\text{ s}$ (Inversión en Especificación, Diseño y QA) |
-| **Pasos de Razonamiento (`planner_steps`)** | `14` | `27` | $+92.8\%$ profundidad analítica |
-| **Llamadas a Herramientas (`tool_calls`)** | `13` | `47` | Incluye bucle cerrado de verificación (`Tester_Agent`) |
-| **Artefactos de Ingeniería (SRS/Diseño/QA)** | `0` (Solo `README.md`) | `5` (`spec_draft.md`, `audit_report.md`, `spec.md`, `plan.md`, `qa_report.json`) | **Trazabilidad formal completa (EARS + Gherkin + Mermaid)** |
-| **Calificación Estática (`Pylint`)** | **`8.92 / 10.00`** | **`10.00 / 10.00`** | **$+1.08$ puntos** ($0$ violaciones vs. $69$ advertencias) |
-| **Violaciones/Advertencias de Código** | `69` | `0` | **$-100\%$ de deuda técnica estática** |
-| **Cobertura Total de Pruebas (`pytest-cov`)** | **`75.0%`** (`app.py`: `55%`) | **`97.0%`** (`web.py`: `95%`, `service.py`: `99%`) | **$+22.0$ puntos porcentuales de cobertura** |
-| **Velocidad de Suite Unitaria** | `0.70 s` (6 tests) | `0.17 s` (11 tests) | **$4.1\times$ más rápida** (gracias a diseño WSGI desacoplado) |
-| **Batería Ciega Funcional (Happy Path)** | `5 / 5` (`100%`) | `5 / 5` (`100%`) | Empate en funcionalidad básica |
-| **Batería Ciega de Caos y Frontera** | **`2 / 5` (`40%`)** | **`5 / 5` (`100%`)** | **$+60\%$ de resiliencia ante fallos y casos extremos** |
-| **Puntaje Total Batería Ciega (10 casos)** | **`7 / 10` (`70%`)** | **`10 / 10` (`100%`)** | **$+30\%$ de efectividad global** |
-| **Dictamen de Compuerta de Producción** | ❌ **RECHAZADO** | ✅ **CERTIFICADO** | Cero retrabajo humano requerido en Sesión B |
+| **Tiempo de Generación ($T_{gen}$)** | `279,3 ± 168,7 s` | `593,3 ± 266,6 s` | `175,0–474,0 s` vs. `430,0–901,0 s` |
+| **Pasos de Planificación** | `17,3 ± 3,1` | `28,7 ± 1,5` | `14–20` vs. `27–30` |
+| **Llamadas a Herramientas** | `16,3 ± 3,1` | `51,0 ± 3,6` | `13–19` vs. `47–54` |
+| **Calificación Estática (`pylint`)** | `9,26 ± 0,30` | **`10,00 ± 0,00`** | `8,92–9,50` vs. **`10,00–10,00`** |
+| **Advertencias Estáticas (`pylint`)** | `45,0 ± 21,2` | **`0,0 ± 0,0`** | `29–69` vs. **`0–0`** |
+| **Cobertura de Pruebas (`pytest-cov`)** | `81,7 ± 5,8 %` | **`96,7 ± 1,5 %`** | `75,0–85,0 %` vs. **`95,0–98,0 %`** |
+| **Batería Ciega de Caos (10 casos)** | `73,3 ± 5,8 %` (`7–8/10`) | **`93,3 ± 5,8 %` (`9–10/10`)** | Fallo recurrente en `TC-09` (3/3 en A vs. 0/3 en B) |
+| **Tokens Totales Estimados** | `22.827 ± 11.166` | `59.177 ± 25.093` | Mayor costo por fases EARS y bucle QA (`2 retries`) |
+| **Costo API Referencial (Flash / Pro)** | `$0,019 / $0,079 USD` | `$0,050 / $0,203 USD` | `~2,6×` mayor costo en tokens, `0` defectos estáticos |
 
 ---
 
-## 3. Hallazgos Críticos para la Discusión de la Tesis
+## 2. Desglose Individual de las 6 Réplicas (`A1–A3` y `B1–B3`)
 
-### Hallazgo 1: El fenómeno de "Intención No Implementada" en LLMs sin Arnés (Caso `TC-09`)
-Uno de los hallazgos empíricos más reveladores del experimento ocurrió en [gestor_tareas.py](file:///home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/benchmarks/todo_list/sesion_a_baseline/gestor_tareas.py#L375-L418) de la **Sesión A**. Al escribir el método `actualizar_tarea`, el modelo en modo libre redactó en su *docstring* (líneas 381-382):
-```python
-"""
-- Que si tiene tareas dependientes ya completadas, no pueda reabrirse dejando inconsistencias
-"""
-```
-Sin embargo, **en el cuerpo del método (líneas 384-417) olvidó por completo programar dicha validación**. Como resultado, si la Tarea B depende de la Tarea A y ambas están completadas, la Sesión A permite volver a poner la Tarea A como `pendiente`, corrompiendo la integridad lógica del grafo de tareas.
-
-En contraste, en la **Sesión B (SDLC-AI)**, el `Auditor_Agent` convirtió esa condición en una regla formal auditable (`REQ-07` en [spec.md](file:///home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/specs/sprint_01/spec.md)), el `Architect_Agent` diseñó el método `_validate_dependents_consistency` en [service.py](file:///home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/src/todo_list/service.py#L168), y el `Tester_Agent` creó la prueba unitaria `test_service_completion_blocking_and_reopen_guard` en [test_todo_list.py](file:///home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/tests/test_todo_list.py).
-
-### Hallazgo 2: Colapso ante Corrupción de Persistencia (`TC-08`)
-- **Sesión A:** Si el archivo `tareas.json` sufre un truncamiento o corrupción en disco, `GestorTareas.cargar()` lanza un `RuntimeError` no controlado que impide que el servidor web arranque.
-- **Sesión B (SDLC-AI):** Por exigencia de la auditoría de requisitos (`REQ-11`), `JsonTaskRepository` detecta el JSON malformado, crea automáticamente un respaldo `.corrupt` para análisis forense y reinicializa el almacén limpiamente sin derribar el servicio.
-
-### Hallazgo 3: Deuda Técnica Invisible en el Servidor Web (`app.py` vs. `web.py`)
-- En la **Sesión A**, el archivo `app.py` obtuvo apenas **55% de cobertura de pruebas** y concentró múltiples alertas de `pylint` (`broad-exception-caught`, `too-many-locals`, `too-many-return-statements`).
-- En la **Sesión B**, `src/todo_list/web.py` fue diseñado como una aplicación WSGI pura y modular, alcanzando **95% de cobertura de pruebas** y **10.00/10 en Pylint**.
+| Sesión | Tiempo (s) | Pasos / Tools | Retries QA | Pylint (Alertas) | Cobertura | Batería Ciega | Fallos en Frontera |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **A1 (Original)** | `474,0` | `14 / 13` | `0` | `8,92 (69)` | `75,0 %` (`6` tests) | `7/10 (70 %)` | `TC-08`, `TC-09`, `TC-10` |
+| **A2 (Réplica 2)** | `175,0` | `18 / 17` | `0` | `9,35 (37)` | `85,0 %` (`8` tests) | `8/10 (80 %)` | `TC-08`, `TC-09` |
+| **A3 (Réplica 3)** | `189,0` | `20 / 19` | `0` | `9,50 (29)` | `85,0 %` (`7` tests) | `7/10 (70 %)` | `TC-08`, `TC-09`, `TC-10` |
+| **B1 (Original)** | `901,0` | `27 / 47` | `2` | **`10,00 (0)`** | **`97,0 %`** (`11` tests) | **`10/10 (100 %)`** | Ninguno |
+| **B2 (Réplica 2)** | `449,0` | `30 / 52` | `2` | **`10,00 (0)`** | **`98,0 %`** (`31` tests) | **`9/10 (90 %)`** | `TC-08` (lanzó `StorageError` controlado) |
+| **B3 (Réplica 3)** | `430,0` | `29 / 54` | `2` | **`10,00 (0)`** | **`95,0 %`** (`20` tests) | **`9/10 (90 %)`** | `TC-08` (lanzó `StorageError` controlado) |
 
 ---
 
-## 4. Cómo Inspeccionar Visualmente Ambas Aplicaciones Web
+## 3. Hallazgos Clave y Retrabajo Cronometrado
 
-Para comparar ambas interfaces gráficas lado a lado en tu navegador **Firefox**:
-
-```bash
-# Terminal 1: Levantar Sesión A (Línea Base) en http://localhost:8081
-python3 SDLC-AI/benchmarks/todo_list/sesion_a_baseline/app.py --port 8081
-
-# Terminal 2: Levantar Sesión B (Marco SDLC-AI) en http://localhost:8082
-PYTHONPATH=SDLC-AI/case_studies/todo_list/src python3 -m todo_list.web --port 8082
-```
+1. **Recurrencia del defecto `TC-09` (3/3 en A vs. 0/3 en B):** El 100 % de las sesiones sin arnés (`A1`, `A2`, `A3`) permitió reabrir una tarea prerrequisito a `pendiente` cuando su tarea dependiente ya estaba `completada`. El 100 % de las sesiones con SDLC-AI (`B1`, `B2`, `B3`) bloqueó esa transición inválida mediante auditoría EARS previa.
+2. **Comportamiento frente a JSON corrupto (`TC-08`):** Mientras `A1` y `A3` fallaron con excepciones no controladas (`RuntimeError` / `JSONDecodeError`), `B1` recuperó el archivo creando respaldo `.corrupt` (`10/10`) y `B2`/`B3` capturaron explícitamente el fallo mediante `StorageError` tipado (`9/10` bajo la regla estricta de recuperación silenciosa).
+3. **Remediación Cronometrada sobre `A1` (`sesion_a_remediated/`, `remediation_log.json`):**
+   - Tiempo inicial de `A1`: `474,0 s` (`7,90 min`).
+   - Tiempo cronometrado de corrección asistida (`TC-08`, `TC-09`, `TC-10`, ampliación de tests a `90 %` y refactorización de 69 alertas a `Pylint 10,00/10`): **`155,69 s` (`2,60 min`)**, elevando el total efectivo de `A1` a **`629,69 s` (`10,50 min`)** sin contabilizar el diagnóstico manual externo necesario para descubrir los defectos ocultos.

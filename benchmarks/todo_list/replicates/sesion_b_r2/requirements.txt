@@ -1,0 +1,5 @@
+# Sin dependencias externas en tiempo de ejecución (solo librería estándar de Python 3.10+).
+# Herramientas opcionales utilizadas únicamente para verificación QA en desarrollo:
+# pytest>=8.0
+# pytest-cov>=5.0
+# pylint>=3.0

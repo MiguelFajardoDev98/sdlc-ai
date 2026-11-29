@@ -1,0 +1,66 @@
+{
+  "sprint": "sprint_01",
+  "project": "todo_list",
+  "timestamp_utc": "2026-11-29T16:46:58Z",
+  "status": "PASSED",
+  "retries": 2,
+  "iterations": [
+    {
+      "iteration": 0,
+      "pytest_passed": 18,
+      "pytest_failed": 1,
+      "coverage_percent": 95,
+      "pylint_score": 9.84,
+      "findings": [
+        "test_http_error_edges_and_cli_args: URLError Broken pipe al enviar payload >1MiB",
+        "pylint: R0903/R0902 en models.py, R0914 en service.py, C0103/R0911 en server.py, C1803/R0914/R1732 en tests/"
+      ]
+    },
+    {
+      "iteration": 1,
+      "pytest_passed": 20,
+      "pytest_failed": 0,
+      "coverage_percent": 95,
+      "pylint_score": 9.99,
+      "findings": [
+        "pylint: R0914 (16/15 local variables) en tests/test_server.py:test_http_filters_summary_and_delete"
+      ]
+    },
+    {
+      "iteration": 2,
+      "pytest_passed": 20,
+      "pytest_failed": 0,
+      "coverage_percent": 95,
+      "pylint_score": 10.0,
+      "findings": []
+    }
+  ],
+  "pytest": {
+    "command": "pytest --cov=src/todo_list --cov-report=term-missing",
+    "collected": 20,
+    "passed": 20,
+    "failed": 0,
+    "duration_seconds": 2.35,
+    "total_statements": 705,
+    "missed_statements": 32,
+    "coverage_percent": 95,
+    "coverage_threshold_percent": 85,
+    "modules": {
+      "src/todo_list/__init__.py": 100,
+      "src/todo_list/__main__.py": 93,
+      "src/todo_list/exceptions.py": 100,
+      "src/todo_list/models.py": 100,
+      "src/todo_list/repository.py": 96,
+      "src/todo_list/server.py": 87,
+      "src/todo_list/service.py": 99
+    }
+  },
+  "pylint": {
+    "src_and_tests_command": "pylint src/todo_list tests",
+    "src_and_tests_score": 10.0,
+    "src_only_command": "pylint src/todo_list",
+    "src_only_score": 10.0,
+    "threshold": 10.0
+  },
+  "runtime_dependencies": "Python standard library only (zero external packages)"
+}

@@ -32,7 +32,7 @@
 
 ### ADR-003: Quality Gates Innegociables en Suite de Pruebas
 - **Decisión:** Imponer `pylint score >= 7.0/10.0`, `pytest-cov >= 80%`, `F1-score >= 0.80` y $\Delta T \ge 30\%$.
-- **Resultados obtenidos:** Pylint 10.00/10.0, Coverage 88% (30 tests pasando), Macro F1 0.865, $\Delta T = 79{,}04\%$.
+- **Resultados obtenidos:** Pylint 10.00/10.0, Coverage 89% (29 tests retail pasando; 62 tests en todo el repositorio), Macro F1 0.9606 (matriz de confusión 4×4 verificada), $\Delta T = 79{,}04\%$.
 - **Estado:** CERTIFICADO.
 
 ### ADR-004: Estandarización de Identificador de Producto (SKU)

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tareas — To-Do List</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Gestor Inteligente de Tareas</h1>
+        <p class="subtitle">Control de prioridades, dependencias DAG, fechas límite y seguimiento en tiempo real</p>
+      </div>
+      <div class="progress-pill" aria-live="polite">
+        <span>Avance general:</span>
+        <strong id="completion-rate">0%</strong>
+      </div>
+    </header>
+
+    <div id="alert-banner" class="alert hidden" role="alert"></div>
+
+    <section class="summary-grid" aria-label="Resumen estadístico">
+      <article class="kpi-card">
+        <span class="kpi-label">Total</span>
+        <strong id="kpi-total" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card kpi-pending">
+        <span class="kpi-label">Pendientes</span>
+        <strong id="kpi-pending" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card kpi-progress">
+        <span class="kpi-label">En progreso</span>
+        <strong id="kpi-in-progress" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card kpi-done">
+        <span class="kpi-label">Completadas</span>
+        <strong id="kpi-completed" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card kpi-overdue">
+        <span class="kpi-label">Vencidas</span>
+        <strong id="kpi-overdue" class="kpi-value">0</strong>
+      </article>
+      <article class="kpi-card kpi-blocked">
+        <span class="kpi-label">Bloqueadas</span>
+        <strong id="kpi-blocked" class="kpi-value">0</strong>
+      </article>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2 id="form-title">Nueva tarea</h2>
+          <button type="button" id="cancel-edit-btn" class="btn btn-ghost hidden">Cancelar edición</button>
+        </div>
+
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id">
+
+          <div class="field">
+            <label for="title">Título *</label>
+            <input type="text" id="title" name="title" maxlength="200" required placeholder="Ej. Implementar autenticación">
+          </div>
+
+          <div class="field">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" rows="3" maxlength="2000" placeholder="Detalles opcionales de la tarea..."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="priority">Prioridad</label>
+              <select id="priority" name="priority">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="status">Estado</label>
+              <select id="status" name="status">
+                <option value="pendiente" selected>Pendiente</option>
+                <option value="en_progreso">En progreso</option>
+                <option value="completada">Completada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="due_date">Fecha límite</label>
+              <input type="date" id="due_date" name="due_date">
+            </div>
+
+            <div class="field">
+              <label for="tags">Etiquetas (separadas por coma)</label>
+              <input type="text" id="tags" name="tags" placeholder="backend, urgente, sprint1">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="depends_on">Depende de (Ctrl/Cmd + clic para selección múltiple)</label>
+            <select id="depends_on" name="depends_on" multiple size="4"></select>
+            <small class="hint">No se permiten ciclos ni completar tareas antes que sus dependencias.</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn-primary">Crear tarea</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-header">
+          <h2>Listado de tareas</h2>
+          <span id="visible-count" class="count-badge">0 visibles</span>
+        </div>
+
+        <div class="filters-bar">
+          <input type="search" id="filter-search" placeholder="Buscar por título, descripción o etiqueta..." aria-label="Buscar tareas">
+
+          <select id="filter-status" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en_progreso">En progreso</option>
+            <option value="completada">Completada</option>
+          </select>
+
+          <select id="filter-priority" aria-label="Filtrar por prioridad">
+            <option value="">Todas las prioridades</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+
+          <label class="checkbox-inline">
+            <input type="checkbox" id="filter-overdue">
+            <span>Solo vencidas</span>
+          </label>
+        </div>
+
+        <div id="tasks-container" class="tasks-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

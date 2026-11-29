@@ -60,7 +60,7 @@
 ### D. Certificación de Puertas de Calidad (Quality Gates)
 - **Pylint Score:** `10.00 / 10.00` en todos los módulos de `src/` (Umbral requerido $\ge 7.0$).
 - **Cobertura Pytest (`pytest-cov`):** `85.00%` (20 de 20 pruebas superadas, umbral requerido $\ge 80\%$).
-- **Macro F1-Score Analítico:** `0.865` sobre las 450 instancias del dataset sintético (Umbral requerido $\ge 0.80$).
+- **Macro F1-Score Analítico:** `0.9606` sobre las 450 instancias del dataset sintético (Umbral requerido $\ge 0.80$; 16 discrepancias de frontera en $6{,}36 \le DCI < 7{,}00$).
 - **Reducción de Tiempo ($\Delta T$):** `79.04%` ($E_{trad} = 105.0\text{ h}$ vs. $T_{SDLC-AI} = 22.01\text{ h}$), superando con creces el umbral de la hipótesis de la tesis ($\ge 30\%$).
 
 ---

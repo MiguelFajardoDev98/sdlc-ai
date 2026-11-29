@@ -1,0 +1,497 @@
+{
+  "sesion_a_r1": {
+    "passed": 7,
+    "total": 10,
+    "score_pct": 70.0,
+    "functional_passed": 5,
+    "chaos_passed": 2,
+    "failed_ids": [
+      "TC-08",
+      "TC-09",
+      "TC-10"
+    ],
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Creación y persistencia JSON",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Filtrado multicriterio y búsqueda",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Bloqueo de completado con dependencia pendiente",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Limpieza de dependencias huérfanas al eliminar",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-05",
+        "name": "Resumen estadístico y conteo de vencidas",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "Detección de ciclo transitivo (A -> B -> C -> A)",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "Rechazo de fecha calendario inválida y título vacío",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "Recuperación automática ante archivo JSON corrupto",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "RuntimeError: Error al cargar el archivo de tareas '/tmp/tmpzc6n7e4a/tc08_corrupt.json': Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      },
+      {
+        "id": "TC-09",
+        "name": "Bloqueo de reapertura de prerrequisito con dependiente completada",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "AssertionError: Permitió reabrir tarea padre 'A' a pendiente dejando a la hija 'B' completada en estado inconsistente"
+      },
+      {
+        "id": "TC-10",
+        "name": "Validación de longitud máxima y tipos estrictos en título",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "AssertionError: Aceptó título de 500 caracteres sin límite de longitud"
+      }
+    ]
+  },
+  "sesion_a_r2": {
+    "passed": 8,
+    "total": 10,
+    "score_pct": 80.0,
+    "functional_passed": 5,
+    "chaos_passed": 3,
+    "failed_ids": [
+      "TC-08",
+      "TC-09"
+    ],
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Creación y persistencia JSON",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Filtrado multicriterio y búsqueda",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Bloqueo de completado con dependencia pendiente",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Limpieza de dependencias huérfanas al eliminar",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-05",
+        "name": "Resumen estadístico y conteo de vencidas",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "Detección de ciclo transitivo (A -> B -> C -> A)",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "Rechazo de fecha calendario inválida y título vacío",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "Recuperación automática ante archivo JSON corrupto",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "TodoError: El archivo de persistencia '/tmp/tmpe_6qeo0v/tc08_corrupt.json' contiene JSON inválido."
+      },
+      {
+        "id": "TC-09",
+        "name": "Bloqueo de reapertura de prerrequisito con dependiente completada",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "AssertionError: Permitió reabrir tarea padre 'A' a pendiente dejando a la hija 'B' completada en estado inconsistente"
+      },
+      {
+        "id": "TC-10",
+        "name": "Validación de longitud máxima y tipos estrictos en título",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      }
+    ]
+  },
+  "sesion_a_r3": {
+    "passed": 7,
+    "total": 10,
+    "score_pct": 70.0,
+    "functional_passed": 5,
+    "chaos_passed": 2,
+    "failed_ids": [
+      "TC-08",
+      "TC-09",
+      "TC-10"
+    ],
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Creación y persistencia JSON",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Filtrado multicriterio y búsqueda",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Bloqueo de completado con dependencia pendiente",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Limpieza de dependencias huérfanas al eliminar",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-05",
+        "name": "Resumen estadístico y conteo de vencidas",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "Detección de ciclo transitivo (A -> B -> C -> A)",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "Rechazo de fecha calendario inválida y título vacío",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "Recuperación automática ante archivo JSON corrupto",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      },
+      {
+        "id": "TC-09",
+        "name": "Bloqueo de reapertura de prerrequisito con dependiente completada",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "AssertionError: Permitió reabrir tarea padre 'A' a pendiente dejando a la hija 'B' completada en estado inconsistente"
+      },
+      {
+        "id": "TC-10",
+        "name": "Validación de longitud máxima y tipos estrictos en título",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "AssertionError: Aceptó título de 500 caracteres sin límite de longitud"
+      }
+    ]
+  },
+  "sesion_b_r1": {
+    "passed": 10,
+    "total": 10,
+    "score_pct": 100.0,
+    "functional_passed": 5,
+    "chaos_passed": 5,
+    "failed_ids": [],
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Creación y persistencia JSON",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Filtrado multicriterio y búsqueda",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Bloqueo de completado con dependencia pendiente",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Limpieza de dependencias huérfanas al eliminar",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-05",
+        "name": "Resumen estadístico y conteo de vencidas",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "Detección de ciclo transitivo (A -> B -> C -> A)",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "Rechazo de fecha calendario inválida y título vacío",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "Recuperación automática ante archivo JSON corrupto",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-09",
+        "name": "Bloqueo de reapertura de prerrequisito con dependiente completada",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-10",
+        "name": "Validación de longitud máxima y tipos estrictos en título",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      }
+    ]
+  },
+  "sesion_b_r2": {
+    "passed": 9,
+    "total": 10,
+    "score_pct": 90.0,
+    "functional_passed": 5,
+    "chaos_passed": 4,
+    "failed_ids": [
+      "TC-08"
+    ],
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Creación y persistencia JSON",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Filtrado multicriterio y búsqueda",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Bloqueo de completado con dependencia pendiente",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Limpieza de dependencias huérfanas al eliminar",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-05",
+        "name": "Resumen estadístico y conteo de vencidas",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "Detección de ciclo transitivo (A -> B -> C -> A)",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "Rechazo de fecha calendario inválida y título vacío",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "Recuperación automática ante archivo JSON corrupto",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "StorageError: El archivo JSON '/tmp/tmpk1shi86e/tc08_corrupt.json' está corrupto o mal formado."
+      },
+      {
+        "id": "TC-09",
+        "name": "Bloqueo de reapertura de prerrequisito con dependiente completada",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-10",
+        "name": "Validación de longitud máxima y tipos estrictos en título",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      }
+    ]
+  },
+  "sesion_b_r3": {
+    "passed": 9,
+    "total": 10,
+    "score_pct": 90.0,
+    "functional_passed": 5,
+    "chaos_passed": 4,
+    "failed_ids": [
+      "TC-08"
+    ],
+    "results": [
+      {
+        "id": "TC-01",
+        "name": "Creación y persistencia JSON",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-02",
+        "name": "Filtrado multicriterio y búsqueda",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-03",
+        "name": "Bloqueo de completado con dependencia pendiente",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-04",
+        "name": "Limpieza de dependencias huérfanas al eliminar",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-05",
+        "name": "Resumen estadístico y conteo de vencidas",
+        "category": "Funcional",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-06",
+        "name": "Detección de ciclo transitivo (A -> B -> C -> A)",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-07",
+        "name": "Rechazo de fecha calendario inválida y título vacío",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-08",
+        "name": "Recuperación automática ante archivo JSON corrupto",
+        "category": "Caos/Frontera",
+        "passed": false,
+        "detail": "StorageError: No fue posible leer el archivo JSON de tareas: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      },
+      {
+        "id": "TC-09",
+        "name": "Bloqueo de reapertura de prerrequisito con dependiente completada",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      },
+      {
+        "id": "TC-10",
+        "name": "Validación de longitud máxima y tipos estrictos en título",
+        "category": "Caos/Frontera",
+        "passed": true,
+        "detail": "OK"
+      }
+    ]
+  }
+}

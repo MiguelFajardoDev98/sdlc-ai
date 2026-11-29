@@ -1,0 +1,22 @@
+{
+  "sprint_id": "sprint_01",
+  "project_dir": "SDLC-AI/benchmarks/todo_list/replicates/sesion_b_r2",
+  "start_time_utc": "2026-11-29T16:40:19Z",
+  "end_time_utc": "2026-11-29T16:47:19Z",
+  "elapsed_seconds": 420,
+  "t_sdlc_ai_hours": 0.1167,
+  "traditional_baseline": {
+    "story_points_total": 13,
+    "conversion_factor_hours_per_ph": 3.0,
+    "e_trad_hours": 39.0
+  },
+  "delta_t_percent": 99.7,
+  "qa_retries": 2,
+  "quality_gates": {
+    "pylint_src": 10.0,
+    "pylint_tests": 10.0,
+    "pytest_cov_percent": 98.0,
+    "tests_passed": 31,
+    "tests_total": 31
+  }
+}

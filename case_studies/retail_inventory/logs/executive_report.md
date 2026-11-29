@@ -1,6 +1,6 @@
 # INFORME EJECUTIVO: DIAGNÓSTICO DE INVENTARIO Y ALERTAS LOGÍSTICAS
 **Sector:** Retail de Moda en Colombia  
-**Motor Analítico:** Framework SDLC-AI — Capa de Generación Narrativa
+**Motor Analítico:** Framework SDLC-AI — Modo Determinista Local (modelo API configurado: `gemini-2.5-flash`)
 
 ## 1. Resumen Ejecutivo y Diagnóstico Global
 Se ha completado el análisis exhaustivo sobre un universo de **450 SKUs activos** (convención `MODELO-TALLA-COLOR`), valorizados en **$1,236,505,000.00 COP**. La red comercial registra una **Tasa de Quiebre de Stock (TQS) del 7.78%**, situándose por encima del umbral de tolerancia del 5%.

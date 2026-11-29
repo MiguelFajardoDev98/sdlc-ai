@@ -1,0 +1,65 @@
+{
+  "sprint_id": "sprint_01",
+  "status": "PASSED",
+  "timestamp_utc": "2026-11-29T16:47:01Z",
+  "retries": 2,
+  "max_retries": 5,
+  "quality_gates": {
+    "pytest_cov": {
+      "passed": true,
+      "threshold_percent": 85.0,
+      "measured_percent": 98.0,
+      "statements": 779,
+      "missed": 18,
+      "tests_total": 31,
+      "tests_passed": 31,
+      "tests_failed": 0
+    },
+    "pylint": {
+      "passed": true,
+      "threshold_score": 10.0,
+      "src_score": 10.0,
+      "tests_score": 10.0,
+      "combined_score": 10.0
+    },
+    "runtime_stdlib_only": {
+      "passed": true,
+      "external_runtime_dependencies": []
+    }
+  },
+  "retry_history": [
+    {
+      "iteration": 0,
+      "phase": "initial_qa",
+      "pytest_passed": true,
+      "coverage_percent": 98.0,
+      "pylint_score": 9.93,
+      "findings": [
+        "models.py: R0903 en _UnsetType y R0902 en Task/TaskCreate",
+        "service.py: R0914 (17/15 variables locales en update_task)",
+        "tests/conftest.py: R0903 en FakeClock",
+        "tests/test_models.py: C1803 en aserciones de listas vacías",
+        "tests/test_web_and_cli.py: R0914 (27/15 variables locales)"
+      ]
+    },
+    {
+      "iteration": 1,
+      "phase": "qa_repair_retry_1",
+      "pytest_passed": true,
+      "coverage_percent": 98.0,
+      "pylint_score": 9.97,
+      "findings": [
+        "service.py: C0301 en líneas 179 y 194 (>100 caracteres)",
+        "tests/test_web_and_cli.py: R0914 (18/15 variables locales)"
+      ]
+    },
+    {
+      "iteration": 2,
+      "phase": "qa_repair_retry_2",
+      "pytest_passed": true,
+      "coverage_percent": 98.0,
+      "pylint_score": 10.0,
+      "findings": []
+    }
+  ]
+}

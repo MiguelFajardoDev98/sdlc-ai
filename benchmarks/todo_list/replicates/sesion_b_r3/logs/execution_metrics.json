@@ -1,0 +1,40 @@
+{
+  "sprint": "sprint_01",
+  "replicate": "sesion_b_r3",
+  "start_time_utc": "2026-11-29T16:40:21Z",
+  "end_time_utc": "2026-11-29T16:46:58Z",
+  "qa_retries": 2,
+  "quality_gates": {
+    "pylint_score": 10.0,
+    "pytest_cov_percent": 95,
+    "tests_passed": 20,
+    "tests_total": 20
+  },
+  "artifacts": [
+    "specs/sprint_01/spec_draft.md",
+    "specs/sprint_01/audit_report.md",
+    "specs/sprint_01/spec.md",
+    "specs/sprint_01/plan.md",
+    "src/todo_list/__init__.py",
+    "src/todo_list/__main__.py",
+    "src/todo_list/exceptions.py",
+    "src/todo_list/models.py",
+    "src/todo_list/repository.py",
+    "src/todo_list/service.py",
+    "src/todo_list/server.py",
+    "src/todo_list/web/index.html",
+    "src/todo_list/web/styles.css",
+    "src/todo_list/web/app.js",
+    "tests/__init__.py",
+    "tests/test_models.py",
+    "tests/test_repository.py",
+    "tests/test_service.py",
+    "tests/test_server.py",
+    "logs/qa_report.json",
+    "logs/execution_metrics.json",
+    "pyproject.toml",
+    "requirements.txt",
+    "run.sh",
+    "README.md"
+  ]
+}

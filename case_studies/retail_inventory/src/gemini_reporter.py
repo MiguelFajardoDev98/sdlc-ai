@@ -1,4 +1,4 @@
-"""Módulo de Reportería Narrativa de Inventario con Google Gemini Pro.
+"""Módulo de Reportería Narrativa de Inventario con Google Gemini.
 
 Este módulo toma las alertas y KPIs calculados y genera un reporte ejecutivo
 en lenguaje natural estructurado, ideal para la toma de decisiones gerenciales
@@ -17,32 +17,45 @@ except ImportError:
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+DEFAULT_GEMINI_MODEL = "gemini-2.5-flash"
+
 
 class GeminiInventoryReporter:
-    """Generador de reportes ejecutivos narrativos utilizando Gemini Pro o fallback."""
+    """Generador de reportes ejecutivos narrativos utilizando Gemini API o fallback."""
 
     def __init__(
         self,
         api_key: Optional[str] = None,
-        model_name: str = "gemini-1.5-pro",
+        model_name: Optional[str] = None,
     ) -> None:
         """Inicializa el cliente de reportería con la clave de API o variable de entorno."""
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
-        self.model_name = model_name
-        self.client = None
+        self.model_name = model_name or os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL)
+        self.client: Any = None
+        self.last_generation_mode: str = "deterministic_local_fallback"
 
         if self.api_key:
             try:
                 # Import dinámico para no forzar dependencia estricta si no hay API key
-                import google.generativeai as genai  # pylint: disable=import-outside-toplevel
+                from google import genai  # pylint: disable=import-outside-toplevel
 
-                genai.configure(api_key=self.api_key)
-                self.client = genai.GenerativeModel(self.model_name)
-                logger.info("Cliente Gemini Pro inicializado exitosamente.")
+                self.client = genai.Client(api_key=self.api_key)
+                logger.info("Cliente Google GenAI inicializado (%s).", self.model_name)
             except ImportError:
                 logger.warning(
-                    "Librería google-generativeai no instalada. Usando modo determinista."
+                    "Librería google-genai no instalada. Usando modo determinista."
                 )
+
+    def _invoke_client(self, prompt: str) -> Optional[str]:
+        """Invoca el cliente configurado soportando google-genai y doubles de prueba."""
+        if hasattr(self.client, "models") and hasattr(self.client.models, "generate_content"):
+            response = self.client.models.generate_content(
+                model=self.model_name,
+                contents=prompt,
+            )
+        else:
+            response = self.client.generate_content(prompt)
+        return response.text if response and getattr(response, "text", None) else None
 
     def build_context_prompt(
         self,
@@ -71,7 +84,7 @@ class GeminiInventoryReporter:
             1 for a in alerts if a.alert_type == AlertType.OVERSTOCK_RISK
         )
 
-        val_inv = store_kpis.get('valor_total_inventario', 0.0)
+        val_inv = store_kpis.get("valor_total_inventario", 0.0)
         return (
             "Eres el Asesor Senior de Operaciones y Cadena de Suministro para Retail de Moda.\n"
             "Analiza los siguientes indicadores consolidados y genera un informe ejecutivo:\n"
@@ -110,13 +123,14 @@ class GeminiInventoryReporter:
 
         if self.client:
             try:
-                response = self.client.generate_content(prompt)
-                if response and response.text:
-                    return response.text
+                text = self._invoke_client(prompt)
+                if text:
+                    self.last_generation_mode = "gemini_api"
+                    return text
             except Exception as err:  # pylint: disable=broad-except
                 logger.warning("Fallo en llamada a Gemini API (%s). Usando fallback.", err)
 
-        # Fallback determinista enriquecido de alta calidad
+        self.last_generation_mode = "deterministic_local_fallback"
         return self._generate_deterministic_report(alerts, store_kpis, transfers)
 
     def _generate_deterministic_report(
@@ -141,7 +155,10 @@ class GeminiInventoryReporter:
         lines = [
             "# INFORME EJECUTIVO: DIAGNÓSTICO DE INVENTARIO Y ALERTAS LOGÍSTICAS",
             "**Sector:** Retail de Moda en Colombia  ",
-            "**Motor Analítico:** Framework SDLC-AI — Capa de Generación Narrativa",
+            (
+                "**Motor Analítico:** Framework SDLC-AI — Modo Determinista Local "
+                f"(modelo API configurado: `{self.model_name}`)"
+            ),
             "",
             "## 1. Resumen Ejecutivo y Diagnóstico Global",
             (
@@ -180,8 +197,8 @@ class GeminiInventoryReporter:
 
         if transfers:
             lines.append("\n**Transferencias Sugeridas:**")
-            for t in transfers[:5]:
-                lines.append(f"- {t.mensaje}")
+            for transfer in transfers[:5]:
+                lines.append(f"- {transfer.mensaje}")
 
         lines.extend([
             "",

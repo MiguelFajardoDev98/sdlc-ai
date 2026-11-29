@@ -95,5 +95,13 @@ def test_alert_engine_f1_score_validation():
 
     metrics = engine.compute_metrics(items, ground_truth)
     assert "macro_f1" in metrics
+    assert "per_class" in metrics
+    assert "confusion_matrix" in metrics
     # Quality Gate obligatorio: F1-score >= 0.80
     assert metrics["macro_f1"] >= 0.80, f"F1-score insuficiente: {metrics['macro_f1']}"
+    total_cm = sum(
+        count
+        for row in metrics["confusion_matrix"].values()
+        for count in row.values()
+    )
+    assert total_cm == len(items) == 450

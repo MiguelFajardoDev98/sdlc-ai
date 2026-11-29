@@ -5,13 +5,14 @@
 [![Coverage: Pytest](https://img.shields.io/badge/coverage-89%25-brightgreen.svg)]()
 [![Quality Gates](https://img.shields.io/badge/Quality%20Gates-Certified-success.svg)]()
 [![Architecture](https://img.shields.io/badge/architecture-Multi--Project%20Workspace-informational.svg)]()
-[![License: Academic](https://img.shields.io/badge/license-Academic%20Research-lightgrey.svg)]()
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI Quality Gates](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF.svg)](.github/workflows/ci.yml)
 
 > **Framework de Investigación Aplicada en Ingeniería de Software**  
 > **Institución:** Politécnico Grancolombiano — Facultad de Ingeniería, Diseño e Innovación (FIDI)  
 > **Investigador Líder:** Miguel Ángel Fajardo Cossio  
 > **Asesor Académico:** Wilson Eduardo Soto Forero  
-> **Arquitectura:** Engine Multi-Proyecto con Especificación Front-Loaded (Sintaxis EARS) y Bucle Cerrado de QA
+> **Arquitectura:** Engine Multiproyecto con Especificación Front-Loaded (Sintaxis EARS) y Bucle Cerrado de QA
 
 ---
 
@@ -58,7 +59,7 @@ flowchart TD
 | :--- | :---: | :---: | :---: |
 | **Análisis Estático (Pylint)** | $\ge 7{,}0 / 10{,}0$ | **10.00 / 10.0** (3 subproyectos certificados) | ✅ SUPERADO |
 | **Cobertura de Pruebas (Pytest-cov)** | $\ge 80\%$ | **89%** (Retail) / **95%** (DOCX) / **97%** (To-Do) | ✅ SUPERADO |
-| **Precisión Analítica (Macro F1-score)** | $\ge 0{,}80$ | **0.865** en clasificación de inventarios | ✅ SUPERADO |
+| **Precisión Analítica (Macro F1-score)** | $\ge 0{,}80$ | **0.9606** sobre 450 SKUs (matriz de confusión 4×4) | ✅ SUPERADO |
 | **Batería Ciega de Caos (Benchmark A/B)** | $100\%$ no-regresión | **10/10 (100%)** vs. 7/10 (70%) sin arnés | ✅ SUPERADO |
 | **Reducción Preliminar de Tiempo ($\Delta T$)** | $\ge 30\%$ | **79.04%** frente a estimación paramétrica | ✅ SUPERADO |
 
@@ -121,18 +122,23 @@ flowchart TD
 ## 5. Instrucciones de Ejecución Rápida
 
 ### Requisitos Previos
-- Python 3.10 o superior en Linux / macOS / WSL.
-- Git y Bash.
+- Python 3.10 o superior en Linux, macOS o Windows.
+- Git (y opcionalmente Bash en entornos POSIX).
 
-### Ejecución Integral de Todos los Proyectos
+### Ejecución Integral de Todos los Proyectos (Linux / macOS / Windows)
 ```bash
 git clone https://github.com/MiguelFajardoDev98/sdlc-ai.git
 cd sdlc-ai
-chmod +x run.sh docx_to_markdown/run.sh case_studies/retail_inventory/run.sh case_studies/todo_list/run.sh
 
-# Ejecuta el arnés, docx_to_markdown, retail_inventory, todo_list y la batería ciega A/B
+# Opción A (Multiplataforma: Windows, macOS, Linux):
+python scripts/run_all.py all
+
+# Opción B (POSIX / Bash):
+chmod +x run.sh docx_to_markdown/run.sh case_studies/retail_inventory/run.sh case_studies/todo_list/run.sh
 ./run.sh all
 ```
+
+> El repositorio cuenta además con flujo de Integración Continua en [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (matriz Ubuntu y Windows, Python 3.11 y 3.12), integración con Google Gemini (`gemini-2.5-flash` vía `google-genai`, con respaldo determinista local sin clave de API) y licencia abierta [MIT](LICENSE).
 
 ### Ejecución Focalizada por Proyecto
 ```bash

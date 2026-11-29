@@ -94,6 +94,8 @@ def run_pipeline(  # pylint: disable=too-many-locals
         "transfer_opportunities_detected": len(transfers),
         "tasa_quiebre_stock_pct": store_summary["tasa_quiebre_stock_pct"],
         "valor_total_inventario_cop": store_summary["valor_total_inventario"],
+        "report_generation_mode": reporter.last_generation_mode,
+        "report_model_configured": reporter.model_name,
         "pipeline_execution_seconds": elapsed_time,
         "traditional_baseline_hours": e_trad,
         "sdlc_ai_total_hours": t_sdlc_ai,

@@ -1,0 +1,65 @@
+{
+  "experiment": "Medición cronometrada de retrabajo asistido sobre Sesión A1 (Línea Base)",
+  "baseline_source": "SDLC-AI/benchmarks/todo_list/sesion_a_baseline",
+  "remediated_target": "SDLC-AI/benchmarks/todo_list/sesion_a_remediated",
+  "start_utc": "2026-11-29T16:50:23.369891+00:00",
+  "end_utc": "2026-11-29T16:52:59.059830+00:00",
+  "initial_state": {
+    "pylint_score": 8.92,
+    "pylint_warnings": 69,
+    "pytest_count": 6,
+    "coverage_percent": 75.0,
+    "app_py_coverage_percent": 55.0,
+    "blind_chaos_passed": 7,
+    "blind_chaos_total": 10,
+    "failed_cases": ["TC-08", "TC-09", "TC-10"]
+  },
+  "stages": [
+    {
+      "stage": "1-3",
+      "scope": "Corrección de TC-08 (respaldo .json.corrupt), TC-09 (guardia de reapertura) y TC-10 (cota max 200 caracteres y validación de tipo str) en gestor_tareas.py",
+      "start_utc": "2026-11-29T16:50:36.763274+00:00",
+      "end_utc": "2026-11-29T16:51:31.324581+00:00",
+      "duration_seconds": 54.56,
+      "verified": "TC-08, TC-09 y TC-10 aprobados"
+    },
+    {
+      "stage": "4",
+      "scope": "Ampliación de suite de pruebas HTTP y frontera en test_tareas.py para elevar cobertura >= 85%",
+      "start_utc": "2026-11-29T16:51:31.324581+00:00",
+      "end_utc": "2026-11-29T16:51:46.283676+00:00",
+      "duration_seconds": 14.96,
+      "verified": "7/7 tests, cobertura total 90% (app.py 86%, gestor_tareas.py 94%)"
+    },
+    {
+      "stage": "5",
+      "scope": "Refactorización completa de gestor_tareas.py y app.py para resolver todas las advertencias de Pylint (8.84 -> 10.00)",
+      "start_utc": "2026-11-29T16:51:46.283676+00:00",
+      "end_utc": "2026-11-29T16:52:59.059830+00:00",
+      "duration_seconds": 72.78,
+      "verified": "pylint gestor_tareas.py app.py = 10.00/10 (0 advertencias)"
+    }
+  ],
+  "total_remediation_elapsed_seconds": 155.69,
+  "total_remediation_stages_seconds": 142.3,
+  "final_state": {
+    "pylint_score": 10.0,
+    "pylint_warnings": 0,
+    "pytest_count": 7,
+    "coverage_percent": 90.0,
+    "app_py_coverage_percent": 85.0,
+    "gestor_tareas_coverage_percent": 94.0,
+    "blind_chaos_passed": 10,
+    "blind_chaos_total": 10,
+    "failed_cases": []
+  },
+  "time_comparison_seconds": {
+    "sesion_a1_generation_seconds": 474.0,
+    "sesion_a1_ai_assisted_remediation_seconds": 155.69,
+    "sesion_a1_total_effective_seconds": 629.69,
+    "sesion_b1_generation_seconds": 901.0,
+    "sesion_b1_remediation_seconds": 0.0,
+    "sesion_b1_total_effective_seconds": 901.0,
+    "methodological_note": "El retrabajo cronometrado (155,69 s) corresponde a corrección asistida por IA tras diagnóstico externo explícito; sin el script ciego externo ni asistencia IA, el diagnóstico manual y corrección de 3 fallos de frontera + 69 alertas de Pylint incrementaría sustancialmente este esfuerzo."
+  }
+}

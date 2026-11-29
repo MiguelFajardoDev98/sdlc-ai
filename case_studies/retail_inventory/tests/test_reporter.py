@@ -1,7 +1,7 @@
-"""Pruebas unitarias para el módulo de reportería narrativa Gemini Pro."""
+"""Pruebas unitarias para el módulo de reportería narrativa Google Gemini."""
 
 from src.alert_engine import Alert, AlertSeverity, AlertType
-from src.gemini_reporter import GeminiInventoryReporter
+from src.gemini_reporter import DEFAULT_GEMINI_MODEL, GeminiInventoryReporter
 
 
 def _sample_inputs():
@@ -16,6 +16,19 @@ def _sample_inputs():
         "valor_total_inventario": 1000000.0,
     }
     return alerts, kpis
+
+
+def test_reporter_default_and_env_model(monkeypatch):
+    """Verifica el modelo vigente por defecto y el override por variable de entorno."""
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    reporter = GeminiInventoryReporter()
+    assert reporter.model_name == DEFAULT_GEMINI_MODEL
+    assert reporter.model_name == "gemini-2.5-flash"
+
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-pro")
+    reporter_custom = GeminiInventoryReporter()
+    assert reporter_custom.model_name == "gemini-2.5-pro"
 
 
 def test_reporter_build_prompt():
@@ -38,7 +51,7 @@ def test_reporter_build_prompt():
 
 
 def test_reporter_generate_deterministic_report():
-    """Verifica la generación del reporte en modo fallback/offline."""
+    """Verifica la generación del reporte en modo fallback/offline y su trazabilidad."""
     reporter = GeminiInventoryReporter()
     alerts = [
         Alert(AlertType.CRITICAL_STOCKOUT, AlertSeverity.CRITICAL, "CAMISA_OXFORD-M-AZUL", "T001", "Msg", 0.0, 0),
@@ -67,6 +80,8 @@ def test_reporter_generate_deterministic_report():
     assert "CAMISA_OXFORD-M-AZUL" in report
     assert "Transferir 10 unidades" in report
     assert "Recomendaciones Estratégicas" in report
+    assert "Modo Determinista Local" in report
+    assert reporter.last_generation_mode == "deterministic_local_fallback"
 
 
 def test_reporter_uses_api_response_when_available():
@@ -88,6 +103,36 @@ def test_reporter_uses_api_response_when_available():
     reporter.client = FakeClient()
     alerts, kpis = _sample_inputs()
     assert reporter.generate_narrative_report(alerts, kpis) == "Reporte generado por API"
+    assert reporter.last_generation_mode == "gemini_api"
+
+
+def test_reporter_uses_google_genai_models_api():
+    """Supports the google-genai client.models.generate_content interface."""
+    reporter = GeminiInventoryReporter(model_name="gemini-2.5-flash")
+
+    class FakeResponse:
+        """Minimal model response."""
+
+        text = "Reporte GenAI 2.5"
+
+    class FakeModels:
+        """Models namespace double."""
+
+        @staticmethod
+        def generate_content(model, contents):
+            assert model == "gemini-2.5-flash"
+            assert "Total SKUs evaluados" in contents
+            return FakeResponse()
+
+    class FakeGenAIClient:
+        """Top-level google-genai client double."""
+
+        models = FakeModels()
+
+    reporter.client = FakeGenAIClient()
+    alerts, kpis = _sample_inputs()
+    assert reporter.generate_narrative_report(alerts, kpis) == "Reporte GenAI 2.5"
+    assert reporter.last_generation_mode == "gemini_api"
 
 
 def test_reporter_falls_back_when_api_fails():
@@ -105,6 +150,7 @@ def test_reporter_falls_back_when_api_fails():
     alerts, kpis = _sample_inputs()
     report = reporter.generate_narrative_report(alerts, kpis)
     assert "# INFORME EJECUTIVO" in report
+    assert reporter.last_generation_mode == "deterministic_local_fallback"
 
 
 def test_reporter_falls_back_when_api_response_is_empty():
@@ -122,3 +168,4 @@ def test_reporter_falls_back_when_api_response_is_empty():
     alerts, kpis = _sample_inputs()
     report = reporter.generate_narrative_report(alerts, kpis)
     assert "Diagnóstico Global" in report
+    assert reporter.last_generation_mode == "deterministic_local_fallback"

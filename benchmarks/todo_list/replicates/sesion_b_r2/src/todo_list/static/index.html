@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestor de Tareas | To-Do List Inteligente</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>Gestor de Tareas</h1>
+        <p class="subtitle">Organiza prioridades, fechas límite, etiquetas y dependencias sin ciclos</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge-local" title="Persistencia local en archivo JSON">JSON Local</span>
+      </div>
+    </header>
+
+    <section class="summary-section" aria-label="Resumen estadístico">
+      <div class="summary-grid">
+        <article class="stat-card">
+          <span class="stat-label">Total</span>
+          <strong class="stat-value" id="stat-total">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Pendientes</span>
+          <strong class="stat-value" id="stat-pendiente">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">En progreso</span>
+          <strong class="stat-value" id="stat-en-progreso">0</strong>
+        </article>
+        <article class="stat-card stat-success">
+          <span class="stat-label">Completadas</span>
+          <strong class="stat-value" id="stat-completada">0</strong>
+        </article>
+        <article class="stat-card stat-danger" id="card-overdue">
+          <span class="stat-label">Vencidas</span>
+          <strong class="stat-value" id="stat-overdue">0</strong>
+        </article>
+        <article class="stat-card stat-warning">
+          <span class="stat-label">Bloqueadas</span>
+          <strong class="stat-value" id="stat-blocked">0</strong>
+        </article>
+      </div>
+      <div class="progress-bar-wrap" aria-label="Porcentaje de completado">
+        <div class="progress-header">
+          <span>Avance general</span>
+          <span id="stat-rate">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="alert-banner" class="alert-banner hidden" role="alert"></div>
+
+    <main class="main-layout">
+      <section class="panel form-panel" aria-label="Formulario de tarea">
+        <h2 id="form-title">Nueva tarea</h2>
+        <form id="task-form" novalidate>
+          <input type="hidden" id="task-id" />
+
+          <div class="field">
+            <label for="title">Título <span class="required">*</span></label>
+            <input type="text" id="title" name="title" maxlength="200" placeholder="Ej. Entregar informe mensual" required />
+          </div>
+
+          <div class="field">
+            <label for="description">Descripción</label>
+            <textarea id="description" name="description" rows="3" maxlength="2000" placeholder="Detalles opcionales, criterios o notas..."></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="priority">Prioridad</label>
+              <select id="priority" name="priority">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="status">Estado</label>
+              <select id="status" name="status">
+                <option value="pendiente" selected>Pendiente</option>
+                <option value="en_progreso">En progreso</option>
+                <option value="completada">Completada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="due_date">Fecha límite</label>
+              <input type="date" id="due_date" name="due_date" />
+            </div>
+            <div class="field">
+              <label for="tags">Etiquetas (separadas por coma)</label>
+              <input type="text" id="tags" name="tags" placeholder="trabajo, urgente, sprint" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Depende de tareas previas</label>
+            <div id="dependencies-picker" class="deps-picker">
+              <p class="muted-text">No hay otras tareas disponibles todavía.</p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">Crear tarea</button>
+            <button type="button" class="btn btn-secondary hidden" id="cancel-edit-btn">Cancelar edición</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-label="Lista de tareas">
+        <div class="filters-bar">
+          <input type="search" id="filter-query" placeholder="Buscar por título, descripción o etiqueta..." aria-label="Buscar tareas" />
+          <select id="filter-status" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option value="pendiente">Pendiente</option>
+            <option value="en_progreso">En progreso</option>
+            <option value="completada">Completada</option>
+          </select>
+          <select id="filter-priority" aria-label="Filtrar por prioridad">
+            <option value="">Todas las prioridades</option>
+            <option value="alta">Alta</option>
+            <option value="media">Media</option>
+            <option value="baja">Baja</option>
+          </select>
+          <input type="text" id="filter-tag" placeholder="Etiqueta exacta" aria-label="Filtrar por etiqueta" />
+          <button type="button" id="clear-filters-btn" class="btn btn-ghost">Limpiar</button>
+        </div>
+
+        <div class="list-meta">
+          <span id="tasks-count-label">0 tareas mostradas</span>
+        </div>
+
+        <div id="tasks-container" class="tasks-list">
+          <p class="empty-state">No hay tareas que coincidan con los filtros actuales.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

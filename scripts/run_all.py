@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Orquestador multiplataforma (Linux, macOS, Windows) de Quality Gates SDLC-AI.
+
+Reemplaza la dependencia exclusiva de Bash (`run.sh`) ejecutando en Python estándar
+los cuatro bloques del repositorio: arnés raíz, `docx_to_markdown`,
+`case_studies/retail_inventory`, `case_studies/todo_list` y la batería ciega A/B.
+
+Uso:
+    python scripts/run_all.py [all|harness|docx|retail|todo]
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import List, Optional
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
+def _run(cmd: List[str], cwd: Path, pythonpath: Optional[Path] = None) -> None:
+    env = os.environ.copy()
+    if pythonpath is not None:
+        env["PYTHONPATH"] = str(pythonpath)
+    print(f"  $ {' '.join(cmd)}  (cwd={cwd.relative_to(ROOT_DIR) if cwd != ROOT_DIR else '.'})")
+    subprocess.run(cmd, cwd=str(cwd), env=env, check=True)
+
+
+def run_harness() -> None:
+    print("[PASO 1] Verificando contratos de gobernanza y habilidades del arnés agéntico...")
+    _run([sys.executable, "-m", "pytest", "tests/"], cwd=ROOT_DIR, pythonpath=ROOT_DIR)
+    print("  ✔ Arnés operativo y contratos de agentes certificados.\n")
+
+
+def run_docx() -> None:
+    print("[PASO 2] Verificando Subproyecto 1: docx_to_markdown...")
+    sub_dir = ROOT_DIR / "docx_to_markdown"
+    src_dir = sub_dir / "src"
+    _run([sys.executable, "-m", "pylint", "src/docx_to_markdown", "tests"], cwd=sub_dir, pythonpath=src_dir)
+    _run([sys.executable, "-m", "pytest", "tests/", "--cov=src/docx_to_markdown", "--cov-report=term-missing"], cwd=sub_dir, pythonpath=src_dir)
+    print("  ✔ Subproyecto docx_to_markdown certificado.\n")
+
+
+def run_retail() -> None:
+    print("[PASO 3] Verificando Caso de Estudio 1: case_studies/retail_inventory/...")
+    sub_dir = ROOT_DIR / "case_studies" / "retail_inventory"
+    _run([sys.executable, "-m", "pytest", "tests/", "--cov=src", "--cov-report=term-missing"], cwd=sub_dir, pythonpath=sub_dir)
+    _run([sys.executable, "-m", "pylint", "src/"], cwd=sub_dir, pythonpath=sub_dir)
+    _run([sys.executable, "src/main.py"], cwd=sub_dir, pythonpath=sub_dir)
+    print("  ✔ Caso de estudio retail_inventory certificado.\n")
+
+
+def run_todo() -> None:
+    print("[PASO 4] Verificando Caso de Estudio 2: case_studies/todo_list/ y Benchmark A/B...")
+    sub_dir = ROOT_DIR / "case_studies" / "todo_list"
+    src_dir = sub_dir / "src"
+    _run([sys.executable, "-m", "pytest", "tests/", "--cov=src/todo_list", "--cov-report=term-missing"], cwd=sub_dir, pythonpath=src_dir)
+    _run([sys.executable, "-m", "pylint", "src/todo_list", "tests"], cwd=sub_dir, pythonpath=src_dir)
+    _run([sys.executable, "-m", "todo_list.web", "--check", "--port", "8082"], cwd=sub_dir, pythonpath=src_dir)
+    _run([sys.executable, str(ROOT_DIR / "benchmarks" / "todo_list" / "blind_chaos_suite.py")], cwd=ROOT_DIR)
+    print("  ✔ Caso de estudio todo_list y batería ciega certificados.\n")
+
+
+def main() -> None:
+    target = sys.argv[1] if len(sys.argv) > 1 else "all"
+    runners = {
+        "harness": [run_harness],
+        "docx": [run_docx],
+        "retail": [run_retail],
+        "todo": [run_todo],
+        "benchmark": [run_todo],
+        "all": [run_harness, run_docx, run_retail, run_todo],
+    }
+    if target not in runners:
+        print("Uso: python scripts/run_all.py [all|harness|docx|retail|todo]")
+        sys.exit(1)
+
+    print("=" * 80)
+    print("  SDLC-AI: Runner Multiplataforma de Quality Gates")
+    print("=" * 80)
+    for fn in runners[target]:
+        fn()
+    print("=" * 80)
+    print("  VERIFICACIÓN MULTIPLATAFORMA COMPLETADA SIN ERRORES")
+    print("=" * 80)
+
+
+if __name__ == "__main__":
+    main()

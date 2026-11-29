@@ -8,7 +8,7 @@ de redistribución y transferencia multitienda.
 from collections import defaultdict
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 try:
     from src.data_ingestion import InventoryItem
@@ -196,17 +196,46 @@ class AlertEngine:
 
         return transfers
 
+    @staticmethod
+    def _class_stats(
+        category: str,
+        predictions: List[str],
+        ground_truth: List[str],
+    ) -> Dict[str, Any]:
+        """Calcula precisión, recall, F1 y soporte para una categoría."""
+        tp = sum(1 for p, y in zip(predictions, ground_truth) if p == category and y == category)
+        fp = sum(1 for p, y in zip(predictions, ground_truth) if p == category and y != category)
+        fn = sum(1 for p, y in zip(predictions, ground_truth) if p != category and y == category)
+        support = sum(1 for y in ground_truth if y == category)
+
+        precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        f1 = (
+            (2 * precision * recall) / (precision + recall)
+            if (precision + recall) > 0
+            else 0.0
+        )
+        return {
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "support": support,
+            "precision": round(precision, 4),
+            "recall": round(recall, 4),
+            "f1": round(f1, 4),
+        }
+
     def compute_metrics(
         self, items: List[InventoryItem], ground_truth: List[str]
-    ) -> Dict[str, float]:
-        """Calcula precisión, recall y F1-score frente al ground truth.
+    ) -> Dict[str, Any]:
+        """Calcula Macro F1, métricas por clase y matriz de confusión 4×4.
 
         Args:
             items: Lista de InventoryItem.
             ground_truth: Lista de etiquetas esperadas.
 
         Returns:
-            Diccionario con precision, recall y f1_score.
+            Diccionario con macro_f1, classes_evaluated, per_class y confusion_matrix.
         """
         if len(items) != len(ground_truth):
             raise ValueError("La cantidad de ítems y etiquetas de ground truth debe coincidir.")
@@ -214,23 +243,24 @@ class AlertEngine:
         predictions = [self.evaluate_item(item).alert_type.value for item in items]
         classes = ["CRITICAL_STOCKOUT", "WARNING_LOW_STOCK", "OVERSTOCK_RISK", "HEALTHY"]
 
-        f1_scores: List[float] = []
-        for cls in classes:
-            tp = sum(1 for p, y in zip(predictions, ground_truth) if p == cls and y == cls)
-            fp = sum(1 for p, y in zip(predictions, ground_truth) if p == cls and y != cls)
-            fn = sum(1 for p, y in zip(predictions, ground_truth) if p != cls and y == cls)
+        per_class = {
+            cls: self._class_stats(cls, predictions, ground_truth)
+            for cls in classes
+        }
+        confusion_matrix = {
+            gt_cls: {
+                pred_cls: sum(
+                    1 for p, y in zip(predictions, ground_truth) if y == gt_cls and p == pred_cls
+                )
+                for pred_cls in classes
+            }
+            for gt_cls in classes
+        }
+        macro_f1 = sum(stats["f1"] for stats in per_class.values()) / len(classes)
 
-            precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0
-            recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0
-            f1 = (
-                (2 * precision * recall) / (precision + recall)
-                if (precision + recall) > 0
-                else 0.0
-            )
-            f1_scores.append(f1)
-
-        macro_f1 = sum(f1_scores) / len(f1_scores)
         return {
             "macro_f1": round(macro_f1, 4),
             "classes_evaluated": len(classes),
+            "per_class": per_class,
+            "confusion_matrix": confusion_matrix,
         }

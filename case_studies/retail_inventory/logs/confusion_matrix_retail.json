@@ -1,0 +1,221 @@
+{
+  "dataset": "case_studies/retail_inventory/data/synthetic_retail_data.csv",
+  "total_items": 450,
+  "macro_f1": 0.9606,
+  "accuracy": 0.9644,
+  "per_class": {
+    "CRITICAL_STOCKOUT": {
+      "tp": 92,
+      "fp": 16,
+      "fn": 0,
+      "support": 92,
+      "precision": 0.8519,
+      "recall": 1.0,
+      "f1": 0.92
+    },
+    "WARNING_LOW_STOCK": {
+      "tp": 95,
+      "fp": 0,
+      "fn": 16,
+      "support": 111,
+      "precision": 1.0,
+      "recall": 0.8559,
+      "f1": 0.9223
+    },
+    "OVERSTOCK_RISK": {
+      "tp": 70,
+      "fp": 0,
+      "fn": 0,
+      "support": 70,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "HEALTHY": {
+      "tp": 177,
+      "fp": 0,
+      "fn": 0,
+      "support": 177,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "CRITICAL_STOCKOUT": {
+      "CRITICAL_STOCKOUT": 92,
+      "WARNING_LOW_STOCK": 0,
+      "OVERSTOCK_RISK": 0,
+      "HEALTHY": 0
+    },
+    "WARNING_LOW_STOCK": {
+      "CRITICAL_STOCKOUT": 16,
+      "WARNING_LOW_STOCK": 95,
+      "OVERSTOCK_RISK": 0,
+      "HEALTHY": 0
+    },
+    "OVERSTOCK_RISK": {
+      "CRITICAL_STOCKOUT": 0,
+      "WARNING_LOW_STOCK": 0,
+      "OVERSTOCK_RISK": 70,
+      "HEALTHY": 0
+    },
+    "HEALTHY": {
+      "CRITICAL_STOCKOUT": 0,
+      "WARNING_LOW_STOCK": 0,
+      "OVERSTOCK_RISK": 0,
+      "HEALTHY": 177
+    }
+  },
+  "mismatch_count": 16,
+  "mismatch_dci_range": {
+    "min": 6.36,
+    "max": 6.92
+  },
+  "mismatches_sample": [
+    {
+      "sku": "POLO_PIQUE-S-AZUL",
+      "tienda_id": "T003",
+      "stock_actual": 6,
+      "ventas_30d": 27,
+      "dci": 6.67,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "POLO_PIQUE-XL-AZUL",
+      "tienda_id": "T001",
+      "stock_actual": 7,
+      "ventas_30d": 31,
+      "dci": 6.77,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "JEAN_SLIM-32-AZUL",
+      "tienda_id": "T004",
+      "stock_actual": 7,
+      "ventas_30d": 33,
+      "dci": 6.36,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "JEAN_SLIM-34-NEGRO",
+      "tienda_id": "T003",
+      "stock_actual": 6,
+      "ventas_30d": 26,
+      "dci": 6.92,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "BLUSA_LINO-S-AMARILLO",
+      "tienda_id": "T001",
+      "stock_actual": 8,
+      "ventas_30d": 35,
+      "dci": 6.86,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "BLUSA_LINO-L-CORAL",
+      "tienda_id": "T005",
+      "stock_actual": 7,
+      "ventas_30d": 31,
+      "dci": 6.77,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "VESTIDO_SEDA-S-NEGRO",
+      "tienda_id": "T003",
+      "stock_actual": 6,
+      "ventas_30d": 27,
+      "dci": 6.67,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "VESTIDO_SEDA-L-ROJO",
+      "tienda_id": "T003",
+      "stock_actual": 9,
+      "ventas_30d": 39,
+      "dci": 6.92,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "FALDA_PLISADA-S-AZUL",
+      "tienda_id": "T004",
+      "stock_actual": 6,
+      "ventas_30d": 28,
+      "dci": 6.43,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "FALDA_PLISADA-M-BEIGE",
+      "tienda_id": "T005",
+      "stock_actual": 8,
+      "ventas_30d": 35,
+      "dci": 6.86,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "CHAQUETA_BOMBER-S-NEGRO",
+      "tienda_id": "T001",
+      "stock_actual": 7,
+      "ventas_30d": 33,
+      "dci": 6.36,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "CHAQUETA_BOMBER-XL-NEGRO",
+      "tienda_id": "T004",
+      "stock_actual": 6,
+      "ventas_30d": 26,
+      "dci": 6.92,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "BERMUDA_DRILL-30-BEIGE",
+      "tienda_id": "T002",
+      "stock_actual": 7,
+      "ventas_30d": 32,
+      "dci": 6.56,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "BERMUDA_DRILL-32-BEIGE",
+      "tienda_id": "T003",
+      "stock_actual": 6,
+      "ventas_30d": 28,
+      "dci": 6.43,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "BERMUDA_DRILL-32-AZUL",
+      "tienda_id": "T003",
+      "stock_actual": 6,
+      "ventas_30d": 26,
+      "dci": 6.92,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    },
+    {
+      "sku": "BERMUDA_DRILL-34-CAQUI",
+      "tienda_id": "T001",
+      "stock_actual": 9,
+      "ventas_30d": 39,
+      "dci": 6.92,
+      "ground_truth": "WARNING_LOW_STOCK",
+      "predicted": "CRITICAL_STOCKOUT"
+    }
+  ]
+}
