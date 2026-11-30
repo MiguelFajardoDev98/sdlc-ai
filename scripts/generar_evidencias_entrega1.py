@@ -387,7 +387,7 @@ def generate_figura_03():
 <div style="margin-bottom: 12px; color: #8b949e;">============================= test session starts ==============================</div>
 <div style="color: #c9d1d9; margin-bottom: 14px;">
 platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.6.0<br>
-rootdir: /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI<br>
+rootdir: &lt;REPO_ROOT&gt;<br>
 plugins: platformdirs-4.13.0, cov-7.1.0, anyio-4.13.0<br>
 collecting ... collected 18 items
 </div>
@@ -551,7 +551,7 @@ def generate_figura_a1():
 def generate_figura_a2():
     """Figura A2: Árbol Jerárquico Completo del Sistema de Archivos."""
     tree_res = subprocess.run(
-        ["tree", "-L", "2", "-I", "__pycache__|.git|.pytest_cache", "/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI"],
+        ["tree", "-L", "2", "-I", "__pycache__|.git|.pytest_cache", str(BASE_DIR)],
         stdout=subprocess.PIPE,
         text=True,
         check=True

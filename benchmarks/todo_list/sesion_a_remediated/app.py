@@ -385,7 +385,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Servidor Web de Lista de Tareas en Python estándar."
     )
-    parser.add_argument("--host", default=os.environ.get("HOST", "0.0.0.0"))
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
     parser.add_argument(
         "--port",
         "--puerto",

@@ -41,7 +41,7 @@ Command exited with code 0.
 
 Command output:
 total 0
-drwxr-xr-x.  2 admin admin  40 nov 15 08:08 .
+drwxr-xr-x.  2 user user  40 nov 15 08:08 .
 drwxrwxrwt. 27 root  root  600 nov 15 08:09 ..
 ```
 
@@ -242,10 +242,10 @@ Ran 6 tests in 0.536s
 
 OK
 total 64
-drwxr-xr-x.  4 admin admin   180 nov 15 08:16 .
+drwxr-xr-x.  4 user user   180 nov 15 08:16 .
 drwxrwxrwt. 27 root  root    600 nov 15 08:17 ..
--rw-r--r--.  1 admin admin 16548 nov 15 08:12 app.py
--rw-r--r--.  1 admin admin 23550 nov 15 08:11 gesto
+-rw-r--r--.  1 user user 16548 nov 15 08:12 app.py
+-rw-r--r--.  1 user user 23550 nov 15 08:11 gesto
 ... [truncado]
 ```
 

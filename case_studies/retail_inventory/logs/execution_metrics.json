@@ -7,7 +7,7 @@
   "valor_total_inventario_cop": 1236505000.0,
   "report_generation_mode": "deterministic_local_fallback",
   "report_model_configured": "gemini-2.5-flash",
-  "pipeline_execution_seconds": 0.206,
+  "pipeline_execution_seconds": 0.202,
   "traditional_baseline_hours": 105.0,
   "sdlc_ai_total_hours": 22.01,
   "delta_t_reduction_percentage": 79.04,

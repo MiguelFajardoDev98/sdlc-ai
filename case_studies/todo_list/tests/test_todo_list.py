@@ -540,3 +540,18 @@ def test_web_api_error_handling(tmp_path: Path) -> None:
         body={"title": "Dep fantasma", "dependencies": ["fantasma"]},
     )
     assert status == 400
+
+    oversized_chunks: List[bytes] = []
+
+    def _capture_status(stat: str, _hdrs: Any) -> None:
+        oversized_chunks.append(stat.encode("utf-8"))
+
+    oversized_env = {
+        "REQUEST_METHOD": "POST",
+        "PATH_INFO": "/api/tasks",
+        "QUERY_STRING": "",
+        "CONTENT_LENGTH": str(2_000_000),
+        "wsgi.input": io.BytesIO(b"{}"),
+    }
+    b"".join(app(oversized_env, _capture_status))
+    assert int(oversized_chunks[0].decode("utf-8").split()[0]) == 400

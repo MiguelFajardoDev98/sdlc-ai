@@ -9,7 +9,7 @@
 
 set -e
 
-DIR_PROYECTO="/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI"
+DIR_PROYECTO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$DIR_PROYECTO"
 
 # Colores de terminal
@@ -36,7 +36,7 @@ pausar_captura() {
 
 cmd_figura_1_a2() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ tree -L 2 -I '__pycache__|.git|.pytest_cache'"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ tree -L 2 -I '__pycache__|.git|.pytest_cache'"
     echo ""
     tree -L 2 -I '__pycache__|.git|.pytest_cache'
     pausar_captura "Figura A2 (y Figura 1): Árbol de archivos y contratos" "figura_a2_arbol_directorios.png"
@@ -44,7 +44,7 @@ cmd_figura_1_a2() {
 
 cmd_figura_3() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ PYTHONPATH=docx_to_markdown/src pytest --cov=docx_to_markdown/src --cov-report=term-missing docx_to_markdown/tests/"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ PYTHONPATH=docx_to_markdown/src pytest --cov=docx_to_markdown/src --cov-report=term-missing docx_to_markdown/tests/"
     echo ""
     PYTHONPATH=docx_to_markdown/src pytest --cov=docx_to_markdown/src --cov-report=term-missing docx_to_markdown/tests/
     pausar_captura "Figura 3: Pruebas unitarias (18/18) y Cobertura (97%) docx_to_markdown" "figura_03_pytest_docx_to_markdown.png"
@@ -52,7 +52,7 @@ cmd_figura_3() {
 
 cmd_figura_4() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ PYTHONPATH=docx_to_markdown/src pylint docx_to_markdown/src/"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ PYTHONPATH=docx_to_markdown/src pylint docx_to_markdown/src/"
     echo ""
     PYTHONPATH=docx_to_markdown/src pylint docx_to_markdown/src/
     pausar_captura "Figura 4: Calificación Pylint 10.00/10.00 docx_to_markdown" "figura_04_pylint_docx_to_markdown.png"
@@ -60,7 +60,7 @@ cmd_figura_4() {
 
 cmd_figura_5() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ ./run.sh"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ ./run.sh"
     echo ""
     ./run.sh
     pausar_captura "Figura 5: Consola del Pipeline E2E Retail (run.sh, 450 SKUs, Delta T 79.04%)" "figura_05_ejecucion_pipeline_retail.png"
@@ -78,7 +78,7 @@ cmd_figura_a1() {
 
 cmd_figura_b1() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat docx_to_markdown/docs/conversion_manifest.json | python3 -m json.tool"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat docx_to_markdown/docs/conversion_manifest.json | python3 -m json.tool"
     echo ""
     cat docx_to_markdown/docs/conversion_manifest.json | python3 -m json.tool
     pausar_captura "Figura B1: Manifiesto JSON de Conversión" "figura_b1_manifiesto_conversion.png"
@@ -86,7 +86,7 @@ cmd_figura_b1() {
 
 cmd_figura_b2() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat logs/qa_report_sprint_01_conversion.json | python3 -m json.tool"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat logs/qa_report_sprint_01_conversion.json | python3 -m json.tool"
     echo ""
     cat logs/qa_report_sprint_01_conversion.json | python3 -m json.tool
     pausar_captura "Figura B2: Certificación de Quality Gates JSON" "figura_b2_qa_report_json.png"
@@ -94,7 +94,7 @@ cmd_figura_b2() {
 
 cmd_figura_c1() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ head -n 12 data/synthetic_retail_data.csv | column -t -s,"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ head -n 12 data/synthetic_retail_data.csv | column -t -s,"
     echo ""
     head -n 12 data/synthetic_retail_data.csv | column -t -s,
     pausar_captura "Figura C1: Dataset sintético de Retail (MODELO-TALLA-COLOR)" "figura_c1_dataset_retail_muestra.png"
@@ -102,7 +102,7 @@ cmd_figura_c1() {
 
 cmd_figura_c2() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat logs/executive_report.md"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat logs/executive_report.md"
     echo ""
     cat logs/executive_report.md
     pausar_captura "Figura C2: Informe ejecutivo narrativo de inventarios" "figura_c2_reporte_ejecutivo_markdown.png"
@@ -110,7 +110,7 @@ cmd_figura_c2() {
 
 cmd_figura_c3() {
     clear
-    echo -e "${C_AZUL}admin@fedora:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat logs/execution_metrics.json | python3 -m json.tool"
+    echo -e "${C_AZUL}user@host:${C_CYAN}${DIR_PROYECTO}${C_RESET}$ cat logs/execution_metrics.json | python3 -m json.tool"
     echo ""
     cat logs/execution_metrics.json | python3 -m json.tool
     pausar_captura "Figura C3: Métricas de telemetría y Delta T" "figura_c3_metricas_telemetria.png"

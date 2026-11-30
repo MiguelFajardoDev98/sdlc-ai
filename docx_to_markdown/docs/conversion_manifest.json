@@ -1,6 +1,6 @@
 {
-  "source_path": "/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/docs/SDLC-AI_Tesis_Entrega1.docx",
-  "output_path": "/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/docx_to_markdown/docs/SDLC-AI_Tesis_Entrega1_convertida.md",
+  "source_path": "docs/SDLC-AI_Tesis_Entrega1.docx",
+  "output_path": "docx_to_markdown/docs/SDLC-AI_Tesis_Entrega1_convertida.md",
   "elements_detected": {
     "paragraphs": 59,
     "headings_by_level": {

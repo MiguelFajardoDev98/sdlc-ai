@@ -25,6 +25,7 @@ from todo_list.service import TaskFilter, TaskService
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8082
+MAX_JSON_BODY_BYTES = 1_048_576
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEFAULT_DATA_PATH = (
     Path(__file__).resolve().parent.parent.parent / "data" / "tasks.json"
@@ -313,6 +314,10 @@ class TodoWebApp:
 
         if content_length <= 0:
             return {}
+        if content_length > MAX_JSON_BODY_BYTES:
+            raise ValidationError(
+                f"El cuerpo excede el máximo permitido ({MAX_JSON_BODY_BYTES} bytes)."
+            )
 
         stream = environ.get("wsgi.input")
         if stream is None:

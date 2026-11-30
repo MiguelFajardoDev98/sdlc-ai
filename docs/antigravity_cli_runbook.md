@@ -20,7 +20,7 @@ pruebas académicas. La guía distingue entre:
 Desde la raíz del proyecto:
 
 ```bash
-cd /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI
+cd <REPO_ROOT>
 ```
 
 Verifica la versión de las herramientas con los comandos soportados por tu

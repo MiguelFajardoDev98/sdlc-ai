@@ -13,7 +13,7 @@ repositorio remoto público `sdlc-ai` y publicar esta rama.
 Desde la raíz del proyecto:
 
 ```bash
-cd /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI
+cd <REPO_ROOT>
 gh auth login
 gh repo create sdlc-ai --public --source=. --remote=origin --push
 ```

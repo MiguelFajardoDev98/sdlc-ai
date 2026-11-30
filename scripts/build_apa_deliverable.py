@@ -16,6 +16,7 @@ Uso:
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
 import sys
@@ -31,9 +32,13 @@ from docx.shared import Inches, Pt, RGBColor
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENTREGABLES_DIR = BASE_DIR / "Entregables"
 BIB_FILE = ENTREGABLES_DIR / "referencias.bib"
-CSL_FILE = Path("/home/admin/.local/share/pandoc/csl/apa.csl")
-REF_DOCX = Path("/home/admin/Projects/Agent_Skills/academico/templates/custom-reference.docx")
-FIX_SCRIPT = Path("/home/admin/Projects/Agent_Skills/academico/scripts/fix_apa_docx.py")
+CSL_FILE = Path(os.environ.get("PANDOC_APA_CSL", str(Path.home() / ".local/share/pandoc/csl/apa.csl")))
+REF_DOCX = Path(
+    os.environ.get("APA_REF_DOCX", str(Path.home() / "Projects/Agent_Skills/academico/templates/custom-reference.docx"))
+)
+FIX_SCRIPT = Path(
+    os.environ.get("APA_FIX_SCRIPT", str(Path.home() / "Projects/Agent_Skills/academico/scripts/fix_apa_docx.py"))
+)
 
 TARGETS = {
     "1": "SDLC-AI_Tesis_Entrega1",
@@ -178,34 +183,73 @@ def _set_border_element(parent: OxmlElement, edge: str, val: str, sz: str = "8",
 
 
 def _compute_column_widths_dxa(table: docx.table.Table, total_width_dxa: int) -> List[int]:
-    """Calcula anchos proporcionales garantizando que ninguna palabra corta quede partida."""
+    """Calcula anchos proporcionales garantizando un piso mínimo por palabra indivisible."""
     ncols = len(table.columns)
-    min_words = [4.0] * ncols
     avg_lens = [4.0] * ncols
+    floor_widths = [720] * ncols
+    char_dxas = [92] * ncols
 
     for c_idx in range(ncols):
-        col_texts = [row.cells[c_idx].text.strip() for row in table.rows]
+        col_texts: List[str] = []
+        has_mono = False
+        has_omath = False
+        has_pm = False
+        for row in table.rows:
+            cell = row.cells[c_idx]
+            eff_txt = "".join(cell._tc.itertext()).strip()
+            col_texts.append(eff_txt)
+            if "±" in eff_txt:
+                has_pm = True
+            if cell._tc.xpath(".//*[local-name()='oMath']"):
+                has_omath = True
+            for p in cell.paragraphs:
+                for run in p.runs:
+                    sname = run.style.name if run.style and run.style.name else ""
+                    if "Verbatim" in sname or "Code" in sname:
+                        has_mono = True
+        char_dxa = 125 if has_mono else 92
+        char_dxas[c_idx] = char_dxa
         if col_texts:
-            longest_tok = max(
-                (len(tok) for txt in col_texts for tok in re.split(r"[\s/]+", txt) if tok),
-                default=4,
+            tokens = [tok for txt in col_texts for tok in re.split(r"[\s/]+", txt) if tok]
+            space_tokens = [tok for txt in col_texts for tok in txt.split() if tok]
+            longest_tok = max((len(tok) for tok in tokens), default=4)
+            longest_ident = max(
+                (len(tok) for tok in space_tokens if "_" in tok or "." in tok),
+                default=longest_tok,
             )
-            # Evitar que encabezados cortos o códigos se partan letra por letra
-            min_words[c_idx] = max(4.0, min(float(longest_tok) + 1.5, 18.0))
+            effective_tok = min(max(longest_tok, longest_ident), 26)
+            floor_w = max(720, effective_tok * char_dxa + 180)
+            if has_omath:
+                floor_w = max(floor_w, 1180)
+            if has_pm:
+                floor_w = max(floor_w, 1650)
+            floor_widths[c_idx] = floor_w
             avg_lens[c_idx] = max(
-                min_words[c_idx],
-                sum(min(len(t), 42) for t in col_texts) / max(len(col_texts), 1),
+                4.0,
+                sum(min(len(t), 60) for t in col_texts) / max(len(col_texts), 1),
             )
 
-    weights = [0.55 * mw + 0.45 * av for mw, av in zip(min_words, avg_lens)]
-    w_sum = sum(weights) or 1.0
-    widths = [max(720, int(round((w / w_sum) * total_width_dxa))) for w in weights]
+    floor_sum = sum(floor_widths)
+    if floor_sum >= total_width_dxa:
+        scale = total_width_dxa / float(floor_sum)
+        widths = [max(600, int(fw * scale)) for fw in floor_widths]
+    else:
+        remaining = total_width_dxa - floor_sum
+        weights = [
+            max(120.0, av * cdxa - fw)
+            for av, cdxa, fw in zip(avg_lens, char_dxas, floor_widths)
+        ]
+        w_sum = sum(weights) or 1.0
+        widths = [
+            fw + int(round((w / w_sum) * remaining))
+            for fw, w in zip(floor_widths, weights)
+        ]
 
     # Ajuste exacto para sumar total_width_dxa
     diff = total_width_dxa - sum(widths)
     if diff != 0 and widths:
         max_idx = max(range(ncols), key=lambda i: widths[i])
-        widths[max_idx] = max(720, widths[max_idx] + diff)
+        widths[max_idx] = max(600, widths[max_idx] + diff)
     return widths
 
 
@@ -257,11 +301,27 @@ def _insert_section_break_before(el: OxmlElement, landscape_prev_section: bool) 
     el.addprevious(p)
 
 
+def _has_visible_content_after(el: OxmlElement) -> bool:
+    """Retorna True si existen párrafos con texto/imágenes o tablas después de `el`."""
+    nxt = el.getnext()
+    while nxt is not None:
+        if nxt.tag == qn("w:tbl"):
+            return True
+        if nxt.tag == qn("w:p"):
+            txt = "".join(t_el.text or "" for t_el in nxt.findall(f".//{qn('w:t')}")).strip()
+            if txt or nxt.findall(f".//{qn('w:drawing')}"):
+                return True
+        nxt = nxt.getnext()
+    return False
+
+
 def apply_landscape_sections_for_wide_tables(doc: docx.Document) -> int:
     """Envuelve las tablas anchas (incluyendo su etiqueta 'Tabla N', título y nota) en secciones horizontales."""
     body = doc.element.body
     wide_tables = [t for t in doc.tables if _is_wide_table(t)]
     count = 0
+    last_section_is_landscape = False
+
     for tbl in wide_tables:
         tbl_el = tbl._tbl
         start_el = tbl_el
@@ -276,6 +336,14 @@ def apply_landscape_sections_for_wide_tables(doc: docx.Document) -> int:
             p_txt = "".join(t_el.text or "" for t_el in prev.findall(f".//{qn('w:t')}")).strip()
             if re.match(r"^Tabla \d+$", p_txt):
                 start_el = prev
+                # Si inmediatamente antes hay un encabezado de Anexo (ej. 'Anexo E: ...'), incluirlo
+                prev_h = prev.getprevious()
+                while prev_h is not None and prev_h.tag != qn("w:p"):
+                    prev_h = prev_h.getprevious()
+                if prev_h is not None and prev_h.tag == qn("w:p"):
+                    h_txt = "".join(t_el.text or "" for t_el in prev_h.findall(f".//{qn('w:t')}")).strip()
+                    if h_txt.startswith("Anexo "):
+                        start_el = prev_h
                 break
             if len(p_txt) < 220 and not p_txt.endswith("."):
                 start_el = prev
@@ -291,20 +359,36 @@ def apply_landscape_sections_for_wide_tables(doc: docx.Document) -> int:
             nxt_txt = "".join(t_el.text or "" for t_el in nxt.findall(f".//{qn('w:t')}")).strip()
             if nxt_txt.startswith("Nota.") or nxt_txt.startswith("Nota"):
                 end_el = nxt
+                # Ajustar Nota de tablas horizontales para evitar desbordar 2 líneas a página extra
+                nota_p = docx.text.paragraph.Paragraph(end_el, doc)
+                nota_p.paragraph_format.line_spacing = 1.05
+                nota_p.paragraph_format.space_before = Pt(3)
+                nota_p.paragraph_format.space_after = Pt(4)
+                for run in nota_p.runs:
+                    run.font.size = Pt(10.5)
 
         _insert_section_break_before(start_el, landscape_prev_section=False)
-        _insert_section_break_after(end_el, landscape_prev_section=True)
+        if _has_visible_content_after(end_el):
+            _insert_section_break_after(end_el, landscape_prev_section=True)
+            last_section_is_landscape = False
+        else:
+            last_section_is_landscape = True
         count += 1
 
-    # Asegurar que la sección final termine en vertical
+    # Configurar la orientación de la sección final según corresponda
     sect_pr = body.find(qn("w:sectPr"))
     if sect_pr is not None:
         pg_sz = sect_pr.find(qn("w:pgSz"))
         if pg_sz is not None:
-            pg_sz.set(qn("w:w"), "12240")
-            pg_sz.set(qn("w:h"), "15840")
-            if qn("w:orient") in pg_sz.attrib:
-                del pg_sz.attrib[qn("w:orient")]
+            if last_section_is_landscape:
+                pg_sz.set(qn("w:w"), "15840")
+                pg_sz.set(qn("w:h"), "12240")
+                pg_sz.set(qn("w:orient"), "landscape")
+            else:
+                pg_sz.set(qn("w:w"), "12240")
+                pg_sz.set(qn("w:h"), "15840")
+                if qn("w:orient") in pg_sz.attrib:
+                    del pg_sz.attrib[qn("w:orient")]
     return count
 
 
@@ -350,8 +434,15 @@ def apply_apa7_table_format(table: docx.table.Table, landscape: bool) -> None:
     _set_border_element(tbl_borders, "insideH", "none")
     _set_border_element(tbl_borders, "insideV", "none")
 
-    font_pt = 9.5 if len(table.columns) >= 6 else 10.0
+    font_pt = 9.0 if len(table.columns) >= 8 else (9.5 if len(table.columns) >= 6 else 10.0)
     num_rows = len(table.rows)
+    keep_table_together = num_rows <= 7
+    compact_landscape = landscape and num_rows >= 10
+    if compact_landscape:
+        font_pt = 8.5
+    top_bot_dxa = "30" if compact_landscape else ("48" if landscape else "65")
+    cell_space_pt = Pt(0.5) if compact_landscape else Pt(1.5)
+    cell_line_spacing = 1.0 if compact_landscape else 1.05
     for row_idx, row in enumerate(table.rows):
         is_header = row_idx == 0
         is_last = row_idx == num_rows - 1
@@ -393,7 +484,7 @@ def apply_apa7_table_format(table: docx.table.Table, landscape: bool) -> None:
             if tc_mar is None:
                 tc_mar = OxmlElement("w:tcMar")
                 tc_pr.append(tc_mar)
-            for side, dxa in (("top", "65"), ("bottom", "65"), ("left", "72"), ("right", "72")):
+            for side, dxa in (("top", top_bot_dxa), ("bottom", top_bot_dxa), ("left", "72"), ("right", "72")):
                 m_el = tc_mar.find(qn(f"w:{side}"))
                 if m_el is None:
                     m_el = OxmlElement(f"w:{side}")
@@ -403,9 +494,11 @@ def apply_apa7_table_format(table: docx.table.Table, landscape: bool) -> None:
 
             for p in cell.paragraphs:
                 p.paragraph_format.first_line_indent = Inches(0)
-                p.paragraph_format.space_before = Pt(1.5)
-                p.paragraph_format.space_after = Pt(1.5)
-                p.paragraph_format.line_spacing = 1.05
+                p.paragraph_format.space_before = cell_space_pt
+                p.paragraph_format.space_after = cell_space_pt
+                p.paragraph_format.line_spacing = cell_line_spacing
+                if keep_table_together and not is_last:
+                    p.paragraph_format.keep_with_next = True
                 for run in p.runs:
                     run.font.name = SERIF_FONT
                     run.font.size = Pt(font_pt)

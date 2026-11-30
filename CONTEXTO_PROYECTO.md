@@ -9,7 +9,7 @@
 - **Tesista / Investigador:** Miguel Ángel Fajardo Cossio.
 - **Asesor de Grado:** Wilson Eduardo Soto Forero.
 - **Institución:** Politécnico Grancolombiano — Facultad de Ingeniería, Diseño e Innovación (ETIC 2026-1).
-- **Directorio Raíz del Proyecto:** `/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI`
+- **Directorio Raíz del Proyecto:** `<REPO_ROOT>`
 
 ---
 
@@ -68,7 +68,7 @@
 ## 3. MAPA DE ARCHIVOS Y DOCUMENTOS GENERADOS
 
 ```text
-/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/
+<REPO_ROOT>/
 ├── .agents/
 │   └── skills/
 │       ├── python_architect/SKILL.md          # Estándares PEP 484, SOLID y tipado
@@ -126,7 +126,7 @@
 Para correr en un solo paso la suite de pruebas unitarias, el cálculo de cobertura, la auditoría estática con Pylint y la ejecución E2E del pipeline:
 
 ```bash
-cd /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI
+cd <REPO_ROOT>
 ./run.sh
 ```
 

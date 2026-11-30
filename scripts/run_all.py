@@ -22,6 +22,8 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 
 def _run(cmd: List[str], cwd: Path, pythonpath: Optional[Path] = None) -> None:
     env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
     if pythonpath is not None:
         env["PYTHONPATH"] = str(pythonpath)
     print(f"  $ {' '.join(cmd)}  (cwd={cwd.relative_to(ROOT_DIR) if cwd != ROOT_DIR else '.'})")
@@ -31,7 +33,7 @@ def _run(cmd: List[str], cwd: Path, pythonpath: Optional[Path] = None) -> None:
 def run_harness() -> None:
     print("[PASO 1] Verificando contratos de gobernanza y habilidades del arnés agéntico...")
     _run([sys.executable, "-m", "pytest", "tests/"], cwd=ROOT_DIR, pythonpath=ROOT_DIR)
-    print("  ✔ Arnés operativo y contratos de agentes certificados.\n")
+    print("  [OK] Arnés operativo y contratos de agentes certificados.\n")
 
 
 def run_docx() -> None:
@@ -40,7 +42,7 @@ def run_docx() -> None:
     src_dir = sub_dir / "src"
     _run([sys.executable, "-m", "pylint", "src/docx_to_markdown", "tests"], cwd=sub_dir, pythonpath=src_dir)
     _run([sys.executable, "-m", "pytest", "tests/", "--cov=src/docx_to_markdown", "--cov-report=term-missing"], cwd=sub_dir, pythonpath=src_dir)
-    print("  ✔ Subproyecto docx_to_markdown certificado.\n")
+    print("  [OK] Subproyecto docx_to_markdown certificado.\n")
 
 
 def run_retail() -> None:
@@ -49,7 +51,7 @@ def run_retail() -> None:
     _run([sys.executable, "-m", "pytest", "tests/", "--cov=src", "--cov-report=term-missing"], cwd=sub_dir, pythonpath=sub_dir)
     _run([sys.executable, "-m", "pylint", "src/"], cwd=sub_dir, pythonpath=sub_dir)
     _run([sys.executable, "src/main.py"], cwd=sub_dir, pythonpath=sub_dir)
-    print("  ✔ Caso de estudio retail_inventory certificado.\n")
+    print("  [OK] Caso de estudio retail_inventory certificado.\n")
 
 
 def run_todo() -> None:
@@ -60,10 +62,14 @@ def run_todo() -> None:
     _run([sys.executable, "-m", "pylint", "src/todo_list", "tests"], cwd=sub_dir, pythonpath=src_dir)
     _run([sys.executable, "-m", "todo_list.web", "--check", "--port", "8082"], cwd=sub_dir, pythonpath=src_dir)
     _run([sys.executable, str(ROOT_DIR / "benchmarks" / "todo_list" / "blind_chaos_suite.py")], cwd=ROOT_DIR)
-    print("  ✔ Caso de estudio todo_list y batería ciega certificados.\n")
+    print("  [OK] Caso de estudio todo_list y batería ciega certificados.\n")
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     target = sys.argv[1] if len(sys.argv) > 1 else "all"
     runners = {
         "harness": [run_harness],

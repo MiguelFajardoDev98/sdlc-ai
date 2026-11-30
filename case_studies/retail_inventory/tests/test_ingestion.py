@@ -65,7 +65,9 @@ def test_load_inventory_csv_discard_invalid_rows():
         "SKU_INVALIDO,CAMISA_OXFORD,M,AZUL,Hombre,T001,Bogotá,10,20,120000\n"
         "JEAN_SLIM-32-AZUL,JEAN_SLIM,32,AZUL,Hombre,T001,Bogotá,-5,20,140000\n"
     )
-    with tempfile.NamedTemporaryFile("w+", delete=False, suffix=".csv") as tmp:
+    with tempfile.NamedTemporaryFile(
+        "w+", encoding="utf-8", delete=False, suffix=".csv"
+    ) as tmp:
         tmp.write(csv_content)
         tmp_path = tmp.name
 

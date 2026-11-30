@@ -4,7 +4,7 @@
 El presente documento constituye la **Constitución Técnica Inmutable** del proyecto de investigación aplicada y trabajo de grado en Ingeniería de Software:
 
 - **Título Oficial:** *SDLC-AI: Framework de Inteligencia Artificial Agéntica para el Ciclo de Vida del Desarrollo de Software (Caso de Estudio: Sistema de Alertas de Inventario para el Sector Retail de Moda en Colombia)*.
-- **Investigador Líder:** Miguel Ángel Fajardo Cossio (C.C. 1234990751).
+- **Investigador Líder:** Miguel Ángel Fajardo Cossio.
 - **Asesor Metodológico y Temático:** Wilson Eduardo Soto Forero.
 - **Institución:** Politécnico Grancolombiano — Facultad de Ingeniería, Diseño e Innovación (FIDI) / Departamento de Ingeniería de Software.
 - **Línea Base Documental Aprobada:** `SDLC-AI_Anteproyecto_v4.md`. Las definiciones metodológicas, objetivos y fórmulas matemáticas contenidas en dicha versión son de cumplimiento obligatorio e inalterable.

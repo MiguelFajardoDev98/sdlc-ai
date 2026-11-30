@@ -24,6 +24,7 @@ logs/*.xlsx
 # Entregables académicos locales y documentos de entrega
 Entregables/
 docs/imagenes/
+docx_to_markdown/docs/SDLC-AI_Tesis_Entrega1_convertida.md
 *.docx
 *.pdf
 

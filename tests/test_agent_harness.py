@@ -49,7 +49,11 @@ def test_efficiency_benchmark_defines_non_regression():
 
 def test_agile_metrics_consistency():
     """Verifica la coherencia matemática de los 35 PH y métricas ágiles."""
-    metrics_path = ROOT / "logs" / "metricas_gestion_proyecto.json"
+    metrics_path = (
+        ROOT / "case_studies" / "retail_inventory" / "logs" / "metricas_gestion_proyecto.json"
+    )
+    if not metrics_path.is_file():
+        metrics_path = ROOT / "logs" / "metricas_gestion_proyecto.json"
     assert metrics_path.is_file()
     data = json.loads(metrics_path.read_text(encoding="utf-8"))
     assert data["total_puntos_historia"] == 35

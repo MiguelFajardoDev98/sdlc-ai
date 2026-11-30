@@ -6,13 +6,15 @@ Copia, asigna DPI=300 y guarda en Entregables/imagenes/ y docs/imagenes/
 con los nombres canónicos de la tesis.
 """
 
+import os
 import shutil
 from pathlib import Path
 from PIL import Image
 
-SRC_DIR = Path("/home/admin/Imágenes/Capturas de pantalla")
-ENTREGABLES_IMG = Path("/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/Entregables/imagenes")
-DOCS_IMG = Path("/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/docs/imagenes")
+BASE_DIR = Path(__file__).resolve().parent.parent
+SRC_DIR = Path(os.environ.get("SCREENSHOTS_DIR", str(Path.home() / "Imágenes/Capturas de pantalla")))
+ENTREGABLES_IMG = BASE_DIR / "Entregables" / "imagenes"
+DOCS_IMG = BASE_DIR / "docs" / "imagenes"
 
 ENTREGABLES_IMG.mkdir(parents=True, exist_ok=True)
 DOCS_IMG.mkdir(parents=True, exist_ok=True)

@@ -24,8 +24,8 @@ python3 -m pytest tests/ --cov=src/todo_list --cov-report=term-missing
 
 echo ""
 echo "[PASO 2/3] Ejecutando análisis estático con Pylint (Quality Gate: 10.00/10)..."
-if [[ -f "/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/.pylintrc" ]]; then
-    python3 -m pylint --rcfile="/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/.pylintrc" src/todo_list/ tests/
+if [[ -f "${SCRIPT_DIR}/../../.pylintrc" ]]; then
+    python3 -m pylint --rcfile="${SCRIPT_DIR}/../../.pylintrc" src/todo_list/ tests/
 else
     python3 -m pylint src/todo_list/ tests/
 fi

@@ -18,7 +18,7 @@
 The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as important information to pay attention to.
 
 <SYSTEM_MESSAGE>
-[Message] timestamp=2026-11-15T13:09:36Z sender=ae58742d-257c-488d-a2db-fe5142fc63b7 priority=MESSAGE_PRIORITY_HIGH content=Directorio del caso de estudio: `/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list` (configura el puerto por defecto del servidor web en `8082`).
+[Message] timestamp=2026-11-15T13:09:36Z sender=ae58742d-257c-488d-a2db-fe5142fc63b7 priority=MESSAGE_PRIORITY_HIGH content=Directorio del caso de estudio: `<REPO_ROOT>/case_studies/todo_list` (configura el puerto por defecto del servidor web en `8082`).
 
 Requerimiento:
 "Necesito desarrollar en Python (usando exclusivamente la librería estándar para que se ejecute sin dependencias externas) una aplicación de Lista de Tareas (To-Do List) con interfaz gráfica Web moderna en español (HTML, CSS y JavaScript servidos en localhost) y persistencia en archivo JSON. Cada tarea debe tener título, descripción opcional, prioridad (baja, media, alta), estado (pendiente, en_progreso, completada), fecha límite (YYYY-MM-DD), etiquetas y la posibilidad de depender de otras tareas existentes. La aplicación debe ofrecer tanto la lógica/API como el panel visual en el navegador para crear tareas, listarlas con filtros por estado/prioridad, buscarlas por texto, eliminarlas, marcarlas como completa
@@ -92,7 +92,7 @@ Completed At: 2026-11-15T08:09:47-05:00
 Command exited with code 0.
 
 Command output:
-/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/:
+<REPO_ROOT>/:
 total 140
 drwxr-xr-x. 1 admin admin   506 nov 15 08:08 .
 drwxr-xr-x. 1 admin admin   382 nov 14 19:36 ..
@@ -170,8 +170,8 @@ drwxr-xr-x. 1 admin admin    64 nov 15 07:33 .pytest_cache
 drwxr-xr-x. 1 admin admin   134 nov 15 07:33 specs
 drwxr-xr-x. 1 admin admin   242 oct 20 23:12 src
 drwxr-xr-x. 1 admin admin   238 nov 15 07:33 tests
-/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/pyproject.toml
-/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/retail_inventory/pyproject.toml
+<REPO_ROOT>/pyproject.toml
+<REPO_ROOT>/case_studies/retail_inventory/pyproject.toml
 ```
 
 ### Paso 8 — `PLANNER_RESPONSE` (2026-11-15T13:09:56Z)
@@ -340,7 +340,7 @@ Completed At: 2026-11-15T08:10:35-05:00
 Command exited with code 0.
 
 Command output:
-ls: no se puede acceder a '/home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/.pylintrc': No existe el fichero o el directorio
+ls: no se puede acceder a '<REPO_ROOT>/.pylintrc': No existe el fichero o el directorio
 ```
 
 ### Paso 18 — `PLANNER_RESPONSE` (2026-11-15T13:10:35Z)
@@ -693,7 +693,7 @@ Command output:
 ============================= test session starts ==============================
 platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
 cachedir: .pytest_cache
-rootdir: /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI
+rootdir: <REPO_ROOT>
 configfile: pyproject.toml
 plugins: platformdirs-4.13.0, cov-7.1.0, anyio-4.13.0
 collecting ... collected 9 items                                                              
@@ -726,7 +726,7 @@ Extracted a helper function to reduce local variables and eliminate similar code
 ```text
 Created At: 2026-11-15T08:21:37-05:00
 Completed At: 2026-11-15T08:21:48-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/src/todo_list/service.py starting at line 259 (+21/-24 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/src/todo_list/service.py starting at line 259 (+21/-24 lines).
 ```
 
 ### Paso 51 — `GENERIC` (2026-11-15T13:21:39Z)
@@ -734,7 +734,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:21:39-05:00
 Completed At: 2026-11-15T08:21:50-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/src/todo_list/web.py starting at line 15 (+1/-0 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/src/todo_list/web.py starting at line 15 (+1/-0 lines).
 ```
 
 ### Paso 52 — `GENERIC` (2026-11-15T13:21:47Z)
@@ -742,7 +742,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:21:47-05:00
 Completed At: 2026-11-15T08:21:52-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/src/todo_list/web.py starting at line 76 (+19/-21 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/src/todo_list/web.py starting at line 76 (+19/-21 lines).
 ```
 
 ### Paso 53 — `PLANNER_RESPONSE` (2026-11-15T13:21:52Z)
@@ -760,7 +760,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:22:07-05:00
 Completed At: 2026-11-15T08:22:20-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/src/todo_list/web.py starting at line 190 (+8/-15 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/src/todo_list/web.py starting at line 190 (+8/-15 lines).
 ```
 
 ### Paso 55 — `GENERIC` (2026-11-15T13:22:10Z)
@@ -768,7 +768,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:22:10-05:00
 Completed At: 2026-11-15T08:22:21-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/tests/test_todo_list.py starting at line 31 (+4/-3 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/tests/test_todo_list.py starting at line 31 (+4/-3 lines).
 ```
 
 ### Paso 56 — `GENERIC` (2026-11-15T13:22:11Z)
@@ -776,7 +776,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:22:11-05:00
 Completed At: 2026-11-15T08:22:22-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/tests/test_todo_list.py starting at line 338 (+1/-0 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/tests/test_todo_list.py starting at line 338 (+1/-0 lines).
 ```
 
 ### Paso 57 — `GENERIC` (2026-11-15T13:22:18Z)
@@ -784,7 +784,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:22:18-05:00
 Completed At: 2026-11-15T08:22:24-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/tests/test_todo_list.py starting at line 496 (+7/-1 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/tests/test_todo_list.py starting at line 496 (+7/-1 lines).
 ```
 
 ### Paso 58 — `PLANNER_RESPONSE` (2026-11-15T13:22:24Z)
@@ -805,7 +805,7 @@ Command output:
 ============================= test session starts ==============================
 platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
 cachedir: .pytest_cache
-rootdir: /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI
+rootdir: <REPO_ROOT>
 configfile: pyproject.toml
 plugins: platformdirs-4.13.0, cov-7.1.0, anyio-4.13.0
 collecting ... collected 10 items                                                             
@@ -834,7 +834,7 @@ tests/test_todo_list.py::test_service_d
 ```text
 Created At: 2026-11-15T08:22:49-05:00
 Completed At: 2026-11-15T08:22:57-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/tests/test_todo_list.py starting at line 9 (+1/-1 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/tests/test_todo_list.py starting at line 9 (+1/-1 lines).
 ```
 
 ### Paso 62 — `GENERIC` (2026-11-15T13:22:56Z)
@@ -842,7 +842,7 @@ Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC
 ```text
 Created At: 2026-11-15T08:22:56-05:00
 Completed At: 2026-11-15T08:22:59-05:00
-Made 1 replacement in /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list/tests/test_todo_list.py starting at line 379 (+11/-7 lines).
+Made 1 replacement in <REPO_ROOT>/case_studies/todo_list/tests/test_todo_list.py starting at line 379 (+11/-7 lines).
 ```
 
 ### Paso 63 — `PLANNER_RESPONSE` (2026-11-15T13:22:59Z)
@@ -860,7 +860,7 @@ Command output:
 ============================= test session starts ==============================
 platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
 cachedir: .pytest_cache
-rootdir: /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI
+rootdir: <REPO_ROOT>
 configfile: pyproject.toml
 plugins: platformdirs-4.13.0, cov-7.1.0, anyio-4.13.0
 collecting ... collected 11 items                                                             
@@ -982,7 +982,7 @@ Command output:
 ============================= test session starts ==============================
 platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
 cachedir: .pytest_cache
-rootdir: /home/admin/Projects/Academico/2026-02/TrabajoDeGrado/SDLC-AI/case_studies/todo_list
+rootdir: <REPO_ROOT>/case_studies/todo_list
 configfile: pyproject.toml
 plugins: platformdirs-4.13.0, cov-7.1.0, anyio-4.13.0
 collecting ... collected 11 items                                                             

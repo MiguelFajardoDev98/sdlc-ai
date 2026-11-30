@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         converter = DocxConverter(config=config)
         result = converter.convert(input_path=args.input, output_path=args.output)
-        print(f"✔ Conversión completada exitosamente en {result.duration_ms:.2f} ms")
+        print(f"[OK] Conversión completada exitosamente en {result.duration_ms:.2f} ms")
         print(f"  Salida: {result.output_path}")
         print(
             f"  Párrafos: {result.stats.paragraphs} | "
@@ -77,7 +77,7 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"    - {w}")
         return 0
     except DocxConversionError as exc:
-        print(f"✖ Error de conversión: {exc}", file=sys.stderr)
+        print(f"[ERROR] Error de conversión: {exc}", file=sys.stderr)
         return 1
 
 
