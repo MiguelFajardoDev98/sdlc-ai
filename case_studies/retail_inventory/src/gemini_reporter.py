@@ -48,13 +48,15 @@ class GeminiInventoryReporter:
 
     def _invoke_client(self, prompt: str) -> Optional[str]:
         """Invoca el cliente configurado soportando google-genai y doubles de prueba."""
-        if hasattr(self.client, "models") and hasattr(self.client.models, "generate_content"):
-            response = self.client.models.generate_content(
+        models_api = getattr(self.client, "models", None)
+        if models_api is not None and hasattr(models_api, "generate_content"):
+            response = models_api.generate_content(
                 model=self.model_name,
                 contents=prompt,
             )
         else:
-            response = self.client.generate_content(prompt)
+            legacy_generate = getattr(self.client, "generate_content")
+            response = legacy_generate(prompt)
         return response.text if response and getattr(response, "text", None) else None
 
     def build_context_prompt(
