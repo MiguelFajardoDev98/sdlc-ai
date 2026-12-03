@@ -11,7 +11,7 @@ import shutil
 from pathlib import Path
 from PIL import Image
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 SRC_DIR = Path(os.environ.get("SCREENSHOTS_DIR", str(Path.home() / "Imágenes/Capturas de pantalla")))
 ENTREGABLES_IMG = BASE_DIR / "Entregables" / "imagenes"
 DOCS_IMG = BASE_DIR / "docs" / "imagenes"

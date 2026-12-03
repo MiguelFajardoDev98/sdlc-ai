@@ -13,7 +13,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
 BENCH_JSON = ROOT_DIR / "docs" / "agent_efficiency_benchmark.json"
 OUT_PNG = ROOT_DIR / "Entregables" / "imagenes" / "figura_10_benchmark_comparativo_ab.png"
 

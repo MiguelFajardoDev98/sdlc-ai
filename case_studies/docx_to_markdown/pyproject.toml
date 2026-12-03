@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docx_to_markdown"
+version = "1.0.0"
+description = "Módulo CLI y biblioteca Python para conversión determinista de Microsoft Word (.docx) a Markdown GFM bajo SDLC-AI"
+requires-python = ">=3.10"
+dependencies = ["python-docx>=1.1.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.pylint.main]
+source-roots = ["src"]

@@ -1,7 +1,7 @@
 # DICTAMEN DE AUDITORÍA DE ESPECIFICACIÓN — CONVERTIDOR DOCX A MARKDOWN
 
 > [!WARNING] DOCUMENTO HISTÓRICO / DUPLICADO
-> Este dictamen se conserva como evidencia histórica. La versión y ruta activa canónica es: [`docx_to_markdown/specs/sprint_01_conversion/audit_report.md`](../../docx_to_markdown/specs/sprint_01_conversion/audit_report.md) bajo el task_id `sprint_01_conversion`.
+> Este dictamen se conserva como evidencia histórica. La versión y ruta activa canónica es: [`case_studies/docx_to_markdown/specs/sprint_01_conversion/audit_report.md`](../sprint_01_conversion/audit_report.md) bajo el task_id `sprint_01_conversion`.
 
 - **Auditor:** Agente Auditor de Especificaciones (`Auditor_Agent`)
 - **Documento Auditado:** `specs/sprint_05_docx_markdown/spec_draft.md`

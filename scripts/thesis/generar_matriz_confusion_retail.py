@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
 RETAIL_DIR = ROOT_DIR / "case_studies" / "retail_inventory"
 sys.path.insert(0, str(RETAIL_DIR))
 

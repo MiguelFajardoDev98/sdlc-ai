@@ -17,11 +17,13 @@ echo "[2/3] Ejecutando suite de pruebas unitarias y cobertura con Pytest..."
 pytest "${SCRIPT_DIR}/tests" --cov="${SCRIPT_DIR}/src/docx_to_markdown" --cov-report=term-missing
 
 echo "[3/3] Prueba funcional E2E con documento real..."
-if [[ -f "${SCRIPT_DIR}/../docs/SDLC-AI_Tesis_Entrega1.docx" ]]; then
+if [[ -f "${SCRIPT_DIR}/../../Entregables/SDLC-AI_Tesis_Entrega1.docx" ]]; then
+    TMP_E2E_DIR="$(mktemp -d)"
+    trap 'rm -rf "${TMP_E2E_DIR}"' EXIT
     python -m docx_to_markdown.cli \
-        --input "${SCRIPT_DIR}/../docs/SDLC-AI_Tesis_Entrega1.docx" \
-        --output "${SCRIPT_DIR}/docs/SDLC-AI_Tesis_Entrega1_convertida.md"
-    echo "✔ Conversión E2E de tesis verificada exitosamente."
+        --input "${SCRIPT_DIR}/../../Entregables/SDLC-AI_Tesis_Entrega1.docx" \
+        --output "${TMP_E2E_DIR}/SDLC-AI_Tesis_Entrega1_convertida.md"
+    echo "✔ Conversión E2E de tesis verificada exitosamente (salida temporal limpiada)."
 fi
 
 echo "=========================================================="

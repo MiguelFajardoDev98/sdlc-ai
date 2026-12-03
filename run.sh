@@ -19,8 +19,8 @@ run_harness() {
 }
 
 run_docx() {
-    echo "[PASO 2] Verificando Subproyecto 1: docx_to_markdown (Herramienta CLI)..."
-    (cd docx_to_markdown && ./run.sh)
+    echo "[PASO 2] Verificando Caso de Estudio Base: case_studies/docx_to_markdown/ (Herramienta CLI)..."
+    (cd case_studies/docx_to_markdown && ./run.sh)
     echo ""
 }
 

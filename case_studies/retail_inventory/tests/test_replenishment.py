@@ -20,6 +20,7 @@ from src.replenishment_exporter import (
     calculate_suggested_replenishment,
     generate_replenishment_data,
     export_replenishment_excel,
+    sanitize_excel_text,
 )
 
 
@@ -218,3 +219,47 @@ def test_export_replenishment_empty():
         output_path="/tmp/should_not_exist.xlsx",
     )
     assert res is None
+
+
+def test_sanitize_excel_formula_injection():
+    """Verifica neutralización de prefijos de fórmula al exportar texto a Excel."""
+    assert sanitize_excel_text("=CMD|'/C calc'!A0") == "'=CMD|'/C calc'!A0"
+    assert sanitize_excel_text("+SUM(A1:A2)") == "'+SUM(A1:A2)"
+    assert sanitize_excel_text("-1+1") == "'-1+1"
+    assert sanitize_excel_text("@INDIRECT") == "'@INDIRECT"
+    assert sanitize_excel_text("Bogotá") == "Bogotá"
+
+    item = InventoryItem(
+        sku="CAMISA_OXFORD-M-AZUL",
+        modelo="CAMISA_OXFORD",
+        talla="M",
+        color="AZUL",
+        categoria="=HYPERLINK(\"http://example.com\")",
+        tienda_id="T001",
+        ciudad="+Bogotá",
+        stock_actual=1,
+        ventas_ultimos_30d=30,
+        precio_unitario=100000.0,
+    )
+    kpi = InventoryKPI(
+        sku=item.sku,
+        tienda_id=item.tienda_id,
+        dci=1.0,
+        venta_diaria_promedio=1.0,
+        valor_inventario=100000.0,
+        estado_rotacion="QUIEBRE_INMINENTE",
+    )
+    alert = Alert(
+        alert_type=AlertType.CRITICAL_STOCKOUT,
+        severity=AlertSeverity.CRITICAL,
+        sku=item.sku,
+        tienda_id=item.tienda_id,
+        mensaje="Quiebre crítico",
+        dci=1.0,
+        stock_actual=1,
+    )
+
+    records = generate_replenishment_data(items=[item], kpis=[kpi], alerts=[alert])
+    assert len(records) == 1
+    assert records[0]["Categoría"] == "'=HYPERLINK(\"http://example.com\")"
+    assert records[0]["Ciudad"] == "'+Bogotá"

@@ -2,7 +2,7 @@
 
 [![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Code Quality: Pylint](https://img.shields.io/badge/pylint-10.00%2F10.0-brightgreen.svg)]()
-[![Coverage: Pytest](https://img.shields.io/badge/coverage-89%25-brightgreen.svg)]()
+[![Coverage: Pytest](https://img.shields.io/badge/coverage-90%25-brightgreen.svg)]()
 [![Quality Gates](https://img.shields.io/badge/Quality%20Gates-Certified-success.svg)]()
 [![Architecture](https://img.shields.io/badge/architecture-Multi--Project%20Workspace-informational.svg)]()
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -40,9 +40,9 @@ flowchart TD
         DevOps["DevOps Agent\n(Empaquetado y Telemetría)"]
     end
 
-    subgraph PROJECTS ["Subproyectos y Casos de Estudio (Subrutas Aisladas)"]
-        Sub1["docx_to_markdown/\nHerramienta CLI Técnica (95% cov, Pylint 10/10)"]
-        Sub2["case_studies/retail_inventory/\nSistema Analítico Retail (89% cov, Pylint 10/10)"]
+    subgraph PROJECTS ["Casos de Estudio y Validaciones (Subrutas Aisladas en case_studies/)"]
+        Sub1["case_studies/docx_to_markdown/\nHerramienta CLI Base (97% cov, Pylint 10/10)"]
+        Sub2["case_studies/retail_inventory/\nSistema Analítico Retail (90% cov, Pylint 10/10)"]
         Sub3["case_studies/todo_list/\nApp Web Local + Benchmark A/B (97% cov, Pylint 10/10)"]
     end
 
@@ -58,7 +58,7 @@ flowchart TD
 | Métrica de Calidad | Umbral Exigido | Resultado Obtenido en SDLC-AI | Estado |
 | :--- | :---: | :---: | :---: |
 | **Análisis Estático (Pylint)** | $\ge 7{,}0 / 10{,}0$ | **10.00 / 10.0** (3 subproyectos certificados) | ✅ SUPERADO |
-| **Cobertura de Pruebas (Pytest-cov)** | $\ge 80\%$ | **89%** (Retail) / **95%** (DOCX) / **97%** (To-Do) | ✅ SUPERADO |
+| **Cobertura de Pruebas (Pytest-cov)** | $\ge 80\%$ | **90%** (Retail) / **97%** (DOCX) / **97%** (To-Do) | ✅ SUPERADO |
 | **Precisión Analítica (Macro F1-score)** | $\ge 0{,}80$ | **0.9606** sobre 450 SKUs (matriz de confusión 4×4) | ✅ SUPERADO |
 | **Batería Ciega de Caos (Benchmark A/B)** | $100\%$ no-regresión | **10/10 (100%)** vs. 7/10 (70%) sin arnés | ✅ SUPERADO |
 | **Reducción Preliminar de Tiempo ($\Delta T$)** | $\ge 30\%$ | **79.04%** frente a estimación paramétrica | ✅ SUPERADO |
@@ -81,38 +81,53 @@ flowchart TD
 ├── .opencode/
 │   ├── agents/                       # Descriptores universales de agentes (100% agnósticos)
 │   └── commands/                     # Comandos CLI (/feature, /status, /approve-spec)
+├── .github/workflows/ci.yml          # Integración Continua (Ubuntu + Windows, Python 3.11/3.12)
 ├── docs/
 │   ├── constitution.md               # Leyes invariables y Quality Gates del framework
 │   ├── antigravity_cli_runbook.md    # Manual operativo del arnés Antigravity CLI
-│   └── agent_efficiency_benchmark.md # Benchmark experimental de calidad y tokens
+│   ├── agent_efficiency_benchmark.md # Benchmark experimental de calidad y tokens
+│   ├── CONTEXTO_PROYECTO.md          # Documento maestro de estado y parametrización
+│   └── GITHUB_WORKFLOW.md            # Guía operativa de ramas, CI y publicación
+├── scripts/
+│   ├── run_all.py                    # Orquestador multiplataforma de Quality Gates (CI/CD)
+│   ├── validate_agent_harness.py     # Validador de contratos del arnés agéntico
+│   └── thesis/                       # Scripts de figuras, métricas ágiles y auditoría APA 7
 ├── tests/
 │   └── test_agent_harness.py         # Suite de pruebas de gobernanza del framework
 ├── AGENTS.md                         # Protocolo de roles y políticas de contexto
 ├── ANTIGRAVITY.md                    # Máquina de estados, handoffs mínimos y despacho
-├── pyproject.toml                    # Configuración de entorno de pruebas
-├── run.sh                            # Orquestador multi-proyecto "one-click"
+├── MEMORY.md                         # Estado vivo, cronograma y registro de ADRs
+├── LICENSE                           # Licencia abierta MIT
+├── pyproject.toml                    # Configuración de entorno de pruebas raíz
+├── requirements.txt                  # Dependencias Python del workspace
+├── run.sh                            # Orquestador multi-proyecto Bash "one-click"
 │
-├── docx_to_markdown/                 # Subproyecto 1: Convertidor DOCX a Markdown (Herramienta CLI)
-│   ├── src/                          # Código fuente del convertidor (95% cobertura)
-│   ├── tests/                        # Suite de 18 pruebas unitarias
-│   └── run.sh                        # Verificador autónomo del subproyecto
+├── case_studies/
+│   ├── docx_to_markdown/             # Validación Base: Convertidor DOCX a Markdown (CLI)
+│   │   ├── src/                      # Código fuente del convertidor (97% cov, anti-traversal)
+│   │   ├── tests/                    # Suite de 19 pruebas unitarias (Pylint 10/10)
+│   │   ├── logs/                     # Certificación QA (qa_report_sprint_01_conversion.json)
+│   │   ├── specs/                    # Especificaciones EARS (sprint_01_conversion)
+│   │   └── run.sh                    # Verificador autónomo del subproyecto
+│   │
+│   ├── retail_inventory/             # Caso de Estudio 1: Sistema Analítico Retail de Moda
+│   │   ├── src/                      # Ingesta, KPIs, alertas, Gemini y Excel (90% cov, anti-fórmulas)
+│   │   ├── tests/                    # Suite de 30 pruebas unitarias (Pylint 10/10)
+│   │   ├── data/                     # Dataset de validación con 450 SKUs
+│   │   ├── specs/                    # Especificaciones EARS de los Sprints 1 a 4
+│   │   ├── logs/                     # Reporte narrativo, Excel de reposición y telemetría
+│   │   └── run.sh                    # Verificador autónomo del caso de estudio
+│   │
+│   └── todo_list/                    # Caso de Estudio 2: App Web Local To-Do List (Sesión B1)
+│       ├── src/todo_list/            # Arquitectura limpia + cabeceras HTTP seguras (CSP/OWASP)
+│       ├── tests/                    # Suite de 12 pruebas unitarias (97% cobertura, Pylint 10/10)
+│       ├── specs/sprint_01/          # Especificación EARS auditada y plan técnico
+│       └── run.sh                    # Verificador autónomo del caso de estudio
 │
-├── case_studies/retail_inventory/    # Caso de Estudio 1: Sistema Analítico Retail de Moda
-│   ├── src/                          # Motor de ingesta, KPIs, alertas, Gemini y Excel
-│   ├── tests/                        # Suite de 27 pruebas unitarias (Pylint 10/10)
-│   ├── data/                         # Dataset de validación con 450 SKUs
-│   ├── specs/                        # Especificaciones EARS de los Sprints 1 a 4
-│   ├── logs/                         # Reporte narrativo, Excel de reposición y telemetría
-│   └── run.sh                        # Verificador autónomo del caso de estudio
-│
-├── case_studies/todo_list/           # Caso de Estudio 2: App Web Local To-Do List (SDLC-AI)
-│   ├── src/todo_list/                # Arquitectura limpia (models, repository, service, web)
-│   ├── tests/                        # Suite de 11 pruebas unitarias (97% cobertura, Pylint 10/10)
-│   ├── specs/sprint_01/              # Especificación EARS auditada y plan técnico
-│   └── run.sh                        # Verificador autónomo del caso de estudio
-│
-└── benchmarks/todo_list/             # Experimento Controlado A/B (Línea Base vs. SDLC-AI)
-    ├── sesion_a_baseline/            # Solución generada sin arnés y bitácora exportada
+└── benchmarks/todo_list/             # Experimento Controlado A/B (n = 3 réplicas + retrabajo)
+    ├── sesion_a_baseline/            # Solución A1 sin arnés y bitácora exportada
+    ├── sesion_a_remediated/          # Remediación cronometrada sobre A1 (155.69 s)
+    ├── replicates/                   # Réplicas independientes A2, A3, B2 y B3
     ├── blind_chaos_suite.py          # Batería ciega de 10 pruebas funcionales y de caos
     └── REPORTE_COMPARATIVO_TESIS.md  # Informe comparativo de tiempos y calidad
 ```
@@ -134,11 +149,11 @@ cd sdlc-ai
 python scripts/run_all.py all
 
 # Opción B (POSIX / Bash):
-chmod +x run.sh docx_to_markdown/run.sh case_studies/retail_inventory/run.sh case_studies/todo_list/run.sh
+chmod +x run.sh case_studies/docx_to_markdown/run.sh case_studies/retail_inventory/run.sh case_studies/todo_list/run.sh
 ./run.sh all
 ```
 
-> El repositorio cuenta además con flujo de Integración Continua en [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (matriz Ubuntu y Windows, Python 3.11 y 3.12), integración con Google Gemini (`gemini-2.5-flash` vía `google-genai`, con respaldo determinista local sin clave de API) y licencia abierta [MIT](LICENSE).
+> El repositorio cuenta además con flujo de Integración Continua en [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (matriz Ubuntu y Windows, Python 3.11 y 3.12, mínimo privilegio `contents: read`), controles OWASP (cabeceras HTTP/CSP, anti-*path traversal* y anti-*formula injection* en Excel), integración con Google Gemini (`gemini-2.5-flash` vía `google-genai`, con respaldo determinista local sin clave de API) y licencia abierta [MIT](LICENSE).
 
 ### Ejecución Focalizada por Proyecto
 ```bash

@@ -1,6 +1,6 @@
 # CONTEXTO INTEGRAL DEL PROYECTO SDLC-AI
 **Documento Maestro de Estado, Arquitectura, Pruebas y Parametrización**
-*Última actualización: 2026-10-20 22:30:00 COT*
+*Última actualización: 2026-12-01 (Sincronización Multiproyecto, CI y Hardening OWASP)*
 
 ---
 
@@ -25,43 +25,43 @@
 
 ---
 
-### B. Módulos de Software Implementados (`src/`)
-1. **`src/data_ingestion.py`:**
-   - Dataclass `InventoryItem` con atributos tipados: `sku`, `modelo`, `talla`, `color`, `categoria`, `tienda_id`, `ciudad`, `stock_actual`, `ventas_ultimos_30d`, `lead_time_dias`, `costo_unitario_cop`, `precio_venta_cop`.
+### B. Módulos de Software Implementados (`case_studies/retail_inventory/src/`)
+1. **`data_ingestion.py`:**
+   - Dataclass `InventoryItem` con atributos tipados: `sku`, `modelo`, `talla`, `color`, `categoria`, `tienda_id`, `ciudad`, `stock_actual`, `ventas_ultimos_30d`, `precio_unitario`.
    - Función `parse_sku(sku: str) -> Tuple[str, str, str]` con regex `^[A-Z0-9_]+-[A-Z0-9]+-[A-Z0-9]+$`.
-   - Función `load_inventory_csv(file_path: str) -> List[InventoryItem]` con control de registros corruptos.
-2. **`src/kpi_calculator.py`:**
+   - Función `load_inventory_csv(filepath: str) -> List[InventoryItem]` con control de registros corruptos.
+2. **`kpi_calculator.py`:**
    - Dataclass `InventoryKPI`.
    - Cálculo del DCI (Días de Cobertura de Inventario): $DCI = \frac{StockActual}{VentaDiariaPromedio}$.
    - Cómputo de Tasa de Quiebre de Stock (TQS) y consolidación agregada por tienda mediante `calculate_store_kpis()`.
-3. **`src/alert_engine.py`:**
+3. **`alert_engine.py`:**
    - Enums `AlertSeverity` (`CRITICAL`, `WARNING`, `INFO`, `OPPORTUNITY`) y `AlertType` (`CRITICAL_STOCKOUT`, `WARNING_LOW_STOCK`, `OVERSTOCK_RISK`, `HEALTHY`, `TRANSFER_OPPORTUNITY`).
    - Clase `AlertEngine` con umbrales configurables (`critical_dci=7.0`, `warning_dci=15.0`, `overstock_dci=45.0`, `min_safety_stock=5`).
-   - Algoritmo de redistribución y transferencia multitienda (`detect_transfers()`) que empareja tiendas deficitarias con tiendas con sobrestock para el mismo SKU.
-4. **`src/gemini_reporter.py`:**
-   - Integración con API de Google Gemini Pro (`google-generativeai`).
-   - Generador determinista de respaldo (*offline deterministic fallback*) que formula informes ejecutivos estructurados en Markdown aun en entornos sin conexión a Internet o sin API Key.
-5. **`src/main.py`:**
+   - Algoritmo de redistribución y transferencia multitienda (`detect_transfers()`) y cálculo de matriz de confusión 4×4 + Macro `F1-score` (`compute_metrics()`).
+4. **`gemini_reporter.py`:**
+   - Integración con Google Gemini (`gemini-2.5-flash` configurable vía `GEMINI_MODEL`, SDK oficial `google-genai`).
+   - Generador determinista de respaldo (`deterministic_local_fallback`) que formula informes ejecutivos estructurados en Markdown aun sin conexión o sin API Key, registrando el modo usado en telemetría.
+5. **`replenishment_exporter.py`:**
+   - Cálculo de stock de seguridad, stock objetivo y unidades a reponer por *lead time* regional, exportación a Excel en dos hojas con semaforización y sanitización preventiva contra inyección de fórmulas (`=`, `+`, `-`, `@`).
+6. **`main.py`:**
    - Orquestador del pipeline completo E2E.
-   - Generación de informe narrativo en `logs/executive_report.md`.
-   - Cálculo formal de reducción temporal de esfuerzo ($\Delta T$) y registro de telemetría en `logs/execution_metrics.json`.
+   - Generación de informe narrativo en `logs/executive_report.md`, libro Excel en `logs/reporte_reposicion_inventario.xlsx` y telemetría en `logs/execution_metrics.json`.
 
 ---
 
-### C. Suites de Pruebas Automatizadas (`tests/`)
-- `tests/test_ingestion.py`: Validación de parseo de SKU `MODELO-TALLA-COLOR`, validación de campos numéricos y descarte de registros inválidos.
-- `tests/test_kpi.py`: Pruebas de DCI con venta cero, división segura y agregados por tienda.
-- `tests/test_alert_engine.py`: Pruebas de umbrales críticos, riesgo de sobrestock y detección de transferencias multitienda.
-- `tests/test_reporter.py`: Validación del reporte offline determinista y formato de salida.
-- `tests/test_main.py`: Prueba de integración extremo a extremo del script de ejecución.
+### C. Suites de Pruebas Automatizadas (`tests/` y `case_studies/*/tests/`)
+- Arnés raíz (`tests/test_agent_harness.py`): 4 pruebas de contrato de skills, agentes y métricas ágiles.
+- `case_studies/docx_to_markdown/tests/`: 19 pruebas (ingesta OOXML, formato GFM, CLI y guardarraíl anti-*path traversal*).
+- `case_studies/retail_inventory/tests/`: 30 pruebas (`test_ingestion.py`, `test_kpi.py`, `test_alert_engine.py`, `test_reporter.py`, `test_replenishment.py` con mitigación de fórmula Excel, `test_main.py`).
+- `case_studies/todo_list/tests/`: 12 pruebas (modelos, repositorio con recuperación JSON, ciclos DAG, API REST y cabeceras HTTP de seguridad).
 
 ---
 
 ### D. Certificación de Puertas de Calidad (Quality Gates)
-- **Pylint Score:** `10.00 / 10.00` en todos los módulos de `src/` (Umbral requerido $\ge 7.0$).
-- **Cobertura Pytest (`pytest-cov`):** `85.00%` (20 de 20 pruebas superadas, umbral requerido $\ge 80\%$).
+- **Pylint Score:** `10.00 / 10.00` en los 3 casos de estudio certificados (Umbral requerido $\ge 7.0$).
+- **Cobertura Pytest (`pytest-cov`):** **90%** en `retail_inventory` (30 pruebas), **97%** en `docx_to_markdown` (19 pruebas) y **97%** en `todo_list` (12 pruebas) — total **65 pruebas automatizadas** + batería ciega `10/10` (umbral requerido $\ge 80\%$).
 - **Macro F1-Score Analítico:** `0.9606` sobre las 450 instancias del dataset sintético (Umbral requerido $\ge 0.80$; 16 discrepancias de frontera en $6{,}36 \le DCI < 7{,}00$).
-- **Reducción de Tiempo ($\Delta T$):** `79.04%` ($E_{trad} = 105.0\text{ h}$ vs. $T_{SDLC-AI} = 22.01\text{ h}$), superando con creces el umbral de la hipótesis de la tesis ($\ge 30\%$).
+- **Reducción de Tiempo ($\Delta T$):** `79.04%` ($E_{trad} = 105.0\text{ h}$ vs. $T_{SDLC-AI} = 22.01\text{ h}$), resultado preliminar frente a estimación paramétrica (umbral $\ge 30\%$).
 
 ---
 
@@ -188,7 +188,8 @@ cp .env.example .env
 Contenido de `.env`:
 ```ini
 # Clave de API de Google Gemini (si se deja vacía o no existe, usa el fallback determinista)
-GEMINI_API_KEY=AIzaSy...tu_clave_aqui
+GEMINI_API_KEY=<TU_CLAVE_API_GEMINI>
+GEMINI_MODEL=gemini-2.5-flash
 
 # Ruta por defecto al dataset de inventario
 RETAIL_DATA_PATH=data/synthetic_retail_data.csv
@@ -234,7 +235,7 @@ conversión DOCX a Markdown.
 
 ### Subproyecto validado
 
-`docx_to_markdown/` completó el flujo `sprint_01_conversion`:
+`case_studies/docx_to_markdown/` completó el flujo `sprint_01_conversion`:
 
 - 18/18 pruebas exitosas.
 - Pylint 10/10.
@@ -244,8 +245,8 @@ conversión DOCX a Markdown.
 - Archivo DOCX fuente sin modificación.
 
 La guía para publicar y mantener el proyecto en GitHub está en
-`GITHUB_WORKFLOW.md`. La medición comparativa de tokens/costo del benchmark de
-agentes sigue pendiente de un runner que exponga esas métricas.
+`docs/GITHUB_WORKFLOW.md`. La medición comparativa de tokens/costo del benchmark de
+agentes está registrada en `docs/agent_efficiency_benchmark.json`.
 
 ---
 

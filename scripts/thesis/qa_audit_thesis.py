@@ -21,7 +21,7 @@ from pathlib import Path
 import docx
 from docx.oxml.ns import qn
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[2]
 ENTREGABLES = ROOT_DIR / "Entregables"
 MD_PATH = ENTREGABLES / "SDLC-AI_Tesis_Entrega3_Final.md"
 BIB_PATH = ENTREGABLES / "referencias.bib"
@@ -56,7 +56,7 @@ def check_layer_2() -> list[str]:
         if "gemini-1.5-pro" in zone_txt:
             errors.append(f"Modelo retirado gemini-1.5-pro detectado en {zone_name}")
 
-    for path_check in (ROOT_DIR / "README.md", ROOT_DIR / "MEMORY.md", ROOT_DIR / "CONTEXTO_PROYECTO.md"):
+    for path_check in (ROOT_DIR / "README.md", ROOT_DIR / "MEMORY.md", ROOT_DIR / "docs" / "CONTEXTO_PROYECTO.md"):
         txt = path_check.read_text(encoding="utf-8")
         if "0.865" in txt or "0,865" in txt:
             errors.append(f"Aún aparece cifra obsoleta 0.865 en {path_check.name}")

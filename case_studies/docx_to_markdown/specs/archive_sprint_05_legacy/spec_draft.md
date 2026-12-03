@@ -1,7 +1,7 @@
 # ESPECIFICACIÓN DE REQUISITOS DE SOFTWARE (SRS) — CONVERTIDOR DOCX A MARKDOWN
 
 > [!WARNING] DOCUMENTO HISTÓRICO / DUPLICADO
-> Este documento se conserva como evidencia histórica. La versión y ruta activa canónica es: [`docx_to_markdown/specs/sprint_01_conversion/spec_draft.md`](../../docx_to_markdown/specs/sprint_01_conversion/spec_draft.md) bajo el task_id `sprint_01_conversion`.
+> Este documento se conserva como evidencia histórica. La versión y ruta activa canónica es: [`case_studies/docx_to_markdown/specs/sprint_01_conversion/spec_draft.md`](../sprint_01_conversion/spec_draft.md) bajo el task_id `sprint_01_conversion`.
 
 - **Proyecto:** `docx_to_markdown` (Módulo Extractor y Normalizador de Documentos)
 - **Sprint:** 05 — Conversión de DOCX a Markdown con Trazabilidad Estructural

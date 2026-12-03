@@ -2,7 +2,7 @@
 """Orquestador multiplataforma (Linux, macOS, Windows) de Quality Gates SDLC-AI.
 
 Reemplaza la dependencia exclusiva de Bash (`run.sh`) ejecutando en Python estándar
-los cuatro bloques del repositorio: arnés raíz, `docx_to_markdown`,
+los cuatro bloques del repositorio: arnés raíz, `case_studies/docx_to_markdown`,
 `case_studies/retail_inventory`, `case_studies/todo_list` y la batería ciega A/B.
 
 Uso:
@@ -37,12 +37,12 @@ def run_harness() -> None:
 
 
 def run_docx() -> None:
-    print("[PASO 2] Verificando Subproyecto 1: docx_to_markdown...")
-    sub_dir = ROOT_DIR / "docx_to_markdown"
+    print("[PASO 2] Verificando Caso de Estudio Base: case_studies/docx_to_markdown/...")
+    sub_dir = ROOT_DIR / "case_studies" / "docx_to_markdown"
     src_dir = sub_dir / "src"
     _run([sys.executable, "-m", "pylint", "src/docx_to_markdown", "tests"], cwd=sub_dir, pythonpath=src_dir)
     _run([sys.executable, "-m", "pytest", "tests/", "--cov=src/docx_to_markdown", "--cov-report=term-missing"], cwd=sub_dir, pythonpath=src_dir)
-    print("  [OK] Subproyecto docx_to_markdown certificado.\n")
+    print("  [OK] Caso de estudio docx_to_markdown certificado.\n")
 
 
 def run_retail() -> None:

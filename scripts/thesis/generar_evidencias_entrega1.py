@@ -20,7 +20,7 @@ import json
 from pathlib import Path
 from PIL import Image
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 ENTREGABLES_IMG = BASE_DIR / "Entregables" / "imagenes"
 DOCS_IMG = BASE_DIR / "docs" / "imagenes"
 TMP_DIR = Path("/tmp/sdlc_ai_renders")
@@ -572,7 +572,7 @@ def generate_figura_a2():
 
 def generate_figura_b1():
     """Figura B1: Manifiesto de Trazabilidad JSON (conversion_manifest.json)."""
-    manifest_path = BASE_DIR / "docx_to_markdown" / "docs" / "conversion_manifest.json"
+    manifest_path = BASE_DIR / "case_studies" / "docx_to_markdown" / "docs" / "conversion_manifest.json"
     manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
     
     json_formatted = json.dumps(manifest_data, indent=2)
@@ -623,7 +623,7 @@ def generate_figura_b1():
 
 def generate_figura_b2():
     """Figura B2: Reporte formal de Quality Gates (qa_report_sprint_01_conversion.json)."""
-    qa_path = BASE_DIR / "logs" / "qa_report_sprint_01_conversion.json"
+    qa_path = BASE_DIR / "case_studies" / "docx_to_markdown" / "logs" / "qa_report_sprint_01_conversion.json"
     qa_data = json.loads(qa_path.read_text(encoding="utf-8"))
     
     content = f"""
@@ -721,7 +721,7 @@ def generate_figura_c1():
 
 def generate_figura_c2():
     """Figura C2: Diagnóstico Ejecutivo Narrativo y Alertas (executive_report.md)."""
-    report_path = BASE_DIR / "logs" / "executive_report.md"
+    report_path = BASE_DIR / "case_studies" / "retail_inventory" / "logs" / "executive_report.md"
     report_text = report_path.read_text(encoding="utf-8")
     
     content = f"""
@@ -763,7 +763,7 @@ def generate_figura_c2():
 
 def generate_figura_c3():
     """Figura C3: Métricas de Telemetría y Validación de Hipótesis (execution_metrics.json)."""
-    metrics_path = BASE_DIR / "logs" / "execution_metrics.json"
+    metrics_path = BASE_DIR / "case_studies" / "retail_inventory" / "logs" / "execution_metrics.json"
     metrics_data = json.loads(metrics_path.read_text(encoding="utf-8"))
     
     content = f"""

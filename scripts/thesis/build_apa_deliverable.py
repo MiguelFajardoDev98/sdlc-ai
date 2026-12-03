@@ -11,7 +11,7 @@ Características:
   Índice de Figuras e Índice de Tablas.
 
 Uso:
-    python3 scripts/build_apa_deliverable.py [1|2|3|all] [--with-pdf]
+    python3 scripts/thesis/build_apa_deliverable.py [1|2|3|all] [--with-pdf]
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 ENTREGABLES_DIR = BASE_DIR / "Entregables"
 BIB_FILE = ENTREGABLES_DIR / "referencias.bib"
 CSL_FILE = Path(os.environ.get("PANDOC_APA_CSL", str(Path.home() / ".local/share/pandoc/csl/apa.csl")))

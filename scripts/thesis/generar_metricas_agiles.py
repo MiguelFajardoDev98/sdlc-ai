@@ -17,9 +17,9 @@ import matplotlib.patches as mpatches
 import numpy as np
 import pandas as pd
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parents[2]
 IMG_DIR = BASE_DIR / "Entregables" / "imagenes"
-LOGS_DIR = BASE_DIR / "logs"
+LOGS_DIR = BASE_DIR / "case_studies" / "retail_inventory" / "logs"
 
 plt.rcParams.update(
     {
@@ -229,18 +229,19 @@ def plot_excel_preview() -> None:
     df_view.columns = ["SKU", "Ciudad", "Stock", "DCI (días)", "Estado Alerta", "Unid. Sugeridas", "Inversión (COP)"]
     df_view["Inversión (COP)"] = df_view["Inversión (COP)"].apply(lambda v: f"${int(v):,}")
 
-    fig, (ax_tbl, ax_sum) = plt.subplots(2, 1, figsize=(10.5, 6.2), dpi=300, gridspec_kw={"height_ratios": [2.2, 1.3]})
+    fig, (ax_tbl, ax_sum) = plt.subplots(2, 1, figsize=(11.2, 6.4), dpi=300, gridspec_kw={"height_ratios": [2.2, 1.3]})
     ax_tbl.axis("off")
     ax_tbl.set_title("Hoja 1: Orden_Reposicion_SKU (Primeras 8 de 203 referencias priorizadas por DCI)", fontsize=10.5, fontweight="bold", loc="left", pad=6)
 
     table = ax_tbl.table(
         cellText=df_view.values,
         colLabels=df_view.columns,
+        colWidths=[0.28, 0.12, 0.08, 0.10, 0.16, 0.13, 0.13],
         cellLoc="center",
         loc="center",
     )
     table.auto_set_font_size(False)
-    table.set_fontsize(8)
+    table.set_fontsize(8.0)
     table.scale(1, 1.45)
 
     for (row_idx, col_idx), cell in table.get_celld().items():

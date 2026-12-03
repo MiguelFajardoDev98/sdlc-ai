@@ -1,5 +1,8 @@
 # ESPECIFICACIÓN DE REQUISITOS (SRS) — SPRINT 3: INTEGRACIÓN GEMINI PRO
 
+> [!NOTE] Nota de trazabilidad evolutiva (Entrega 3 — Noviembre 2026)
+> Este documento se conserva inmutable como línea base histórica aprobada en el Sprint 3. Durante el mantenimiento evolutivo de cierre, el módulo `src/gemini_reporter.py` fue actualizado del modelo retirado `gemini-1.5-pro` hacia **`gemini-2.5-flash`** mediante el SDK oficial **`google-genai`**, manteniendo intacto el contrato del respaldo determinista local (`deterministic_local_fallback`).
+
 - **Sprint:** 03 — Integración Gemini Pro y Generación Narrativa
 - **Dominio:** Retail de Moda en Colombia
 - **Formato de SKU:** `MODELO-TALLA-COLOR`

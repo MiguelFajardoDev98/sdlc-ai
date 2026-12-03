@@ -6,6 +6,7 @@ __pycache__/
 .ruff_cache/
 .coverage
 coverage.xml
+coverage.json
 htmlcov/
 
 # Local environments and secrets
@@ -24,7 +25,8 @@ logs/*.xlsx
 # Entregables académicos locales y documentos de entrega
 Entregables/
 docs/imagenes/
-docx_to_markdown/docs/SDLC-AI_Tesis_Entrega1_convertida.md
+case_studies/docx_to_markdown/docs/SDLC-AI_Tesis_Entrega1_convertida.md
+case_studies/docx_to_markdown/docs/assets/
 *.docx
 *.pdf
 

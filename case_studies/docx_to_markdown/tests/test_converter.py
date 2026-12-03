@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+import pytest
+
 from docx_to_markdown.converter import DocxConverter
 from docx_to_markdown.models import ConversionConfig
 
@@ -68,9 +70,25 @@ def test_converter_with_images(docx_with_image_fixture: Path, tmp_path: Path) ->
     assert "](assets/img_001.png)" in content
 
 
+def test_converter_blocks_assets_path_traversal(
+    docx_with_image_fixture: Path, tmp_path: Path
+) -> None:
+    """Verifica que assets_dir_name no permita escribir imágenes fuera del directorio de salida."""
+    out_md = tmp_path / "out" / "doc.md"
+    cfg = ConversionConfig(extract_images=True, assets_dir_name="../../escape")
+    converter = DocxConverter(config=cfg)
+
+    with pytest.raises(ValueError, match="fuera de la ruta de salida"):
+        converter.convert(docx_with_image_fixture, out_md)
+
+
 def test_converter_real_document(tmp_path: Path) -> None:
     """Valida la conversión del documento de tesis real disponible en el repositorio."""
-    real_docx = Path("docs/SDLC-AI_Tesis_Entrega1.docx")
+    real_docx = (
+        Path(__file__).resolve().parents[3]
+        / "Entregables"
+        / "SDLC-AI_Tesis_Entrega1.docx"
+    )
     if not real_docx.exists():
         return
 

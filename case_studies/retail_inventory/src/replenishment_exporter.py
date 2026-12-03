@@ -40,6 +40,15 @@ _CRITICAL_FONT = Font(color="922B21", bold=True, size=10)
 _WARNING_FILL = PatternFill(start_color="FCF3CF", end_color="FCF3CF", fill_type="solid")
 _WARNING_FONT = Font(color="7D6608", bold=True, size=10)
 _COP_FORMAT = "$#,##0"
+_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
+
+
+def sanitize_excel_text(value: str) -> str:
+    """Neutraliza prefijos de fórmula en texto antes de escribir celdas Excel."""
+    text = str(value)
+    if text.startswith(_FORMULA_PREFIXES):
+        return f"'{text}"
+    return text
 
 
 def calculate_suggested_replenishment(
@@ -111,13 +120,13 @@ def generate_replenishment_data(
 
         records.append(
             {
-                "SKU": item.sku,
-                "Modelo": item.modelo,
-                "Talla": item.talla,
-                "Color": item.color,
-                "Categoría": item.categoria,
-                "Tienda_ID": item.tienda_id,
-                "Ciudad": item.ciudad,
+                "SKU": sanitize_excel_text(item.sku),
+                "Modelo": sanitize_excel_text(item.modelo),
+                "Talla": sanitize_excel_text(item.talla),
+                "Color": sanitize_excel_text(item.color),
+                "Categoría": sanitize_excel_text(item.categoria),
+                "Tienda_ID": sanitize_excel_text(item.tienda_id),
+                "Ciudad": sanitize_excel_text(item.ciudad),
                 "Stock_Actual": item.stock_actual,
                 "Ventas_30d": item.ventas_ultimos_30d,
                 "Venta_Diaria_Promedio": round(kpi.venta_diaria_promedio, 2),

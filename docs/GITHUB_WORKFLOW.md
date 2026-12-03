@@ -47,16 +47,16 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-chmod +x run.sh docx_to_markdown/run.sh
-./run.sh
+chmod +x run.sh case_studies/docx_to_markdown/run.sh case_studies/retail_inventory/run.sh case_studies/todo_list/run.sh
+./run.sh all
 ```
 
-Para validar también el convertidor DOCX:
+Para validar únicamente el convertidor DOCX:
 
 ```bash
-cd docx_to_markdown
+cd case_studies/docx_to_markdown
 ./run.sh
-cd ..
+cd ../..
 ```
 
 En Windows puede usarse WSL o Git Bash. La ruta absoluta del proyecto no debe
@@ -116,9 +116,9 @@ PYTHONPATH=. pytest tests/test_agent_harness.py -q
 Para el subproyecto DOCX:
 
 ```bash
-cd docx_to_markdown
+cd case_studies/docx_to_markdown
 ./run.sh
-cd ..
+cd ../..
 ```
 
 Revisa después:
@@ -175,5 +175,5 @@ git pull --ff-only
 - Cambios de requirements: ejecutar instalación y validación completa.
 - Cambios de agentes/skills: ejecutar `scripts/validate_agent_harness.py`.
 - Cambios en `src/`: ejecutar `./run.sh`.
-- Cambios en `docx_to_markdown/`: ejecutar su `run.sh`.
+- Cambios en `case_studies/docx_to_markdown/`: ejecutar su `run.sh` o `python3 scripts/run_all.py docx`.
 - Nunca incluir secretos ni modificar historial remoto destructivamente.

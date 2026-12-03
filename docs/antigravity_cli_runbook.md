@@ -340,8 +340,8 @@ Activa únicamente document_conversion y python_architect.
 El resultado correcto de la primera interacción es:
 
 ```text
-docx_to_markdown/specs/sprint_01_conversion/spec_draft.md
-docx_to_markdown/specs/sprint_01_conversion/audit_report.md
+case_studies/docx_to_markdown/specs/sprint_01_conversion/spec_draft.md
+case_studies/docx_to_markdown/specs/sprint_01_conversion/audit_report.md
 estado: WAITING_APPROVAL
 ```
 

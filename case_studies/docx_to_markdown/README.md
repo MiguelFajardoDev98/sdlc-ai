@@ -22,8 +22,8 @@ Módulo modular y reutilizable para la conversión de documentos Microsoft Word 
 | Criterio de Calidad | Umbral Mínimo Requerido | Resultado Obtenido | Estado |
 | :--- | :---: | :---: | :---: |
 | **Análisis Estático (Pylint)** | $\ge 7.0 / 10.0$ | **10.00 / 10.0** | 🟢 SUPERADO |
-| **Cobertura de Pruebas (Pytest-cov)** | $\ge 80\%$ | **95% total** | 🟢 SUPERADO |
-| **Pruebas Unitarias e Integración** | $100\%$ pasadas | **18 / 18 pasadas** | 🟢 SUPERADO |
+| **Cobertura de Pruebas (Pytest-cov)** | $\ge 80\%$ | **97% total** | 🟢 SUPERADO |
+| **Pruebas Unitarias e Integración** | $100\%$ pasadas | **19 / 19 pasadas** (incl. anti-*path traversal*) | 🟢 SUPERADO |
 | **Inmutabilidad de Archivo Fuente** | 0 modificaciones / hash idéntico | **Verificado (SHA-256 intacto)** | 🟢 SUPERADO |
 
 ---
@@ -31,18 +31,21 @@ Módulo modular y reutilizable para la conversión de documentos Microsoft Word 
 ## 3. Estructura del Directorio
 
 ```text
-docx_to_markdown/
+case_studies/docx_to_markdown/
 ├── README.md
+├── pyproject.toml
 ├── run.sh
-├── coverage.json
 ├── docs/
-│   └── SDLC-AI_Tesis_Entrega1_convertida.md
+│   └── conversion_manifest.json
+├── logs/
+│   └── qa_report_sprint_01_conversion.json
 ├── specs/
-│   └── sprint_01_conversion/
-│       ├── spec_draft.md
-│       ├── audit_report.md
-│       ├── spec.md
-│       └── plan.md
+│   ├── sprint_01_conversion/
+│   │   ├── spec_draft.md
+│   │   ├── audit_report.md
+│   │   ├── spec.md
+│   │   └── plan.md
+│   └── archive_sprint_05_legacy/
 ├── src/
 │   └── docx_to_markdown/
 │       ├── __init__.py
@@ -96,5 +99,5 @@ python -m docx_to_markdown.cli --input documento.docx --output documento.md --ex
 ### 4.3 Ejecución de la Suite de Calidad
 
 ```bash
-./docx_to_markdown/run.sh
+./case_studies/docx_to_markdown/run.sh
 ```

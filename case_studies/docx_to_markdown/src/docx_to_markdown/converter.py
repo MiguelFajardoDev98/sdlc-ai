@@ -47,7 +47,14 @@ class DocxConverter:  # pylint: disable=too-few-public-methods
         if not images:
             return
 
-        assets_dir = base_output_dir / self.config.assets_dir_name
+        resolved_base = base_output_dir.resolve()
+        assets_dir = (resolved_base / self.config.assets_dir_name).resolve()
+        try:
+            assets_dir.relative_to(resolved_base)
+        except ValueError as exc:
+            raise ValueError(
+                f"Directorio de assets fuera de la ruta de salida: {self.config.assets_dir_name}"
+            ) from exc
         assets_dir.mkdir(parents=True, exist_ok=True)
 
         for img in images:

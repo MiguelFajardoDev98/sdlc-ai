@@ -555,3 +555,23 @@ def test_web_api_error_handling(tmp_path: Path) -> None:
     }
     b"".join(app(oversized_env, _capture_status))
     assert int(oversized_chunks[0].decode("utf-8").split()[0]) == 400
+
+
+def test_web_security_headers(tmp_path: Path) -> None:
+    """Verifica cabeceras HTTP defensivas (CSP, nosniff, X-Frame-Options) en respuestas."""
+    app = create_app(data_path=tmp_path / "sec_headers.json")
+
+    status_html, raw_html_headers, _ = call_wsgi(app, "GET", "/")
+    headers_html = {k.lower(): v for k, v in raw_html_headers.items()}
+    assert status_html == 200
+    assert headers_html.get("x-content-type-options") == "nosniff"
+    assert headers_html.get("x-frame-options") == "DENY"
+    assert headers_html.get("referrer-policy") == "no-referrer"
+    assert "default-src 'self'" in headers_html.get("content-security-policy", "")
+
+    status_api, raw_api_headers, _ = call_wsgi(app, "GET", "/api/health")
+    headers_api = {k.lower(): v for k, v in raw_api_headers.items()}
+    assert status_api == 200
+    assert headers_api.get("x-content-type-options") == "nosniff"
+    assert headers_api.get("x-frame-options") == "DENY"
+    assert headers_api.get("referrer-policy") == "no-referrer"

@@ -32,7 +32,7 @@
 
 ### ADR-003: Quality Gates Innegociables en Suite de Pruebas
 - **Decisión:** Imponer `pylint score >= 7.0/10.0`, `pytest-cov >= 80%`, `F1-score >= 0.80` y $\Delta T \ge 30\%$.
-- **Resultados obtenidos:** Pylint 10.00/10.0, Coverage 89% (29 tests retail pasando; 62 tests en todo el repositorio), Macro F1 0.9606 (matriz de confusión 4×4 verificada), $\Delta T = 79{,}04\%$.
+- **Resultados obtenidos:** Pylint 10.00/10.0, Coverage 90% (30 tests retail pasando; 65 tests en todo el repositorio), Macro F1 0.9606 (matriz de confusión 4×4 verificada), $\Delta T = 79{,}04\%$.
 - **Estado:** CERTIFICADO.
 
 ### ADR-004: Estandarización de Identificador de Producto (SKU)
@@ -48,8 +48,8 @@
 - **Estado:** IMPLEMENTADO, VERIFICADO EN SUITE DE PRUEBAS Y COMPILADO EN ENTREGA 2.
 
 ### ADR-007: Reorganización Modular Multi-Proyecto y Desacoplamiento Agnóstico
-- **Decisión:** Aislamiento del caso de estudio de retail en `case_studies/retail_inventory/` y limpieza de toda regla fija de retail/SKU en los descriptores de agentes de `.opencode/agents/`, `AGENTS.md` y `ANTIGRAVITY.md`, convirtiendo la raíz de `SDLC-AI` en un motor multi-proyecto universal.
-- **Estado:** IMPLEMENTADO Y VERIFICADO (`./run.sh all`).
+- **Decisión:** Aislamiento de los tres casos de estudio generados por agentes bajo `case_studies/` (`docx_to_markdown/`, `retail_inventory/` y `todo_list/`), separación de scripts académicos en `scripts/thesis/`, agrupación de documentación auxiliar en `docs/`, eliminación de symlinks dependientes de SO (`logs`) y limpieza de toda regla fija de dominio en `.opencode/agents/`, `AGENTS.md` y `ANTIGRAVITY.md`, convirtiendo la raíz de `SDLC-AI` en un motor multi-proyecto universal y 100 % portable.
+- **Estado:** IMPLEMENTADO Y VERIFICADO (`python3 scripts/run_all.py all` y `./run.sh all`).
 
 ### ADR-008: Experimento Controlado A/B en Caso de Estudio `todo_list`
 - **Decisión:** Ejecutar una comparación empírica controlada entre dos sesiones aisladas resolviendo el mismo prompt en lenguaje natural (aplicación Web local de Lista de Tareas con grafo de dependencias y persistencia JSON): Sesión A en línea base sin arnés (`benchmarks/todo_list/sesion_a_baseline/`, conv ID `3876d820-f32e-45f5-a376-78f8c376c442`) frente a Sesión B con arnés SDLC-AI (`case_studies/todo_list/`, conv ID `286ff638-251c-4dea-b35c-164ef3975010`), auditadas con `pylint`, `pytest-cov` y una batería ciega de 10 pruebas (`benchmarks/todo_list/blind_chaos_suite.py`).
@@ -72,7 +72,7 @@
 - [x] **Integración operativa Antigravity:** Coordinator, estados, handoffs,
   aprobación explícita de `spec.md` y comandos `/feature`, `/status` y
   `/approve-spec` documentados en `ANTIGRAVITY.md`.
-- [x] **Subproyecto DOCX a Markdown:** `docx_to_markdown/` completó Fases A-E
+- [x] **Subproyecto DOCX a Markdown:** `case_studies/docx_to_markdown/` completó Fases A-E
   con ruta canónica `sprint_01_conversion`.
 - [x] **Benchmark agéntico A/B (`todo_list`):** ejecutada y documentada la comparación
   entre sesión sin arnés y sesión con arnés SDLC-AI en `docs/agent_efficiency_benchmark.json`
@@ -81,17 +81,17 @@
 - [x] **Sprint 1 (Ingesta y KPIs):** `data_ingestion.py`, `kpi_calculator.py`, 12 pruebas unitarias.
 - [x] **Sprint 2 (Motor de Alertas y Reposición):** `alert_engine.py`, transferencias multitienda, `replenishment_exporter.py` (Excel con 203 productos), 9 pruebas, F1-score >= 0.80.
 - [x] **Sprint 3 (Integración Gemini Pro):** `gemini_reporter.py`, fallback determinista, 5 pruebas.
-- [x] **Sprint 4 (DevOps, Arnés y Evaluación):** `requirements.txt`, `run.sh`, `main.py`, `pyproject.toml`, arnés `test_agent_harness.py` (4 pruebas), $\Delta T = 79{,}04\%$ (resultado preliminar sobre referencia paramétrica). Total repositorio: **60 pruebas automatizadas pasando (4 arnés + 18 docx + 27 retail + 11 todo_list) más 10/10 en batería ciega de caos**.
-- [x] **Entrega 2 Auditada (`.docx`):** `Entregables/SDLC-AI_Tesis_Entrega2.docx` compilado con Tabla de Contenidos, 10 figuras a 300 DPI (incluyendo Figura 2 vectorial sin solapamientos y Figuras 9–10 de capturas web), 6 tablas con bordes negros APA 7, 11 referencias verificadas y orden APA 7 (`# REFERENCIAS` seguido de `# ANEXOS`).
-- [ ] **Entrega 3 Final (15 de diciembre de 2026):** Consolidar todos los avances de la Entrega 2 en `SDLC-AI_Tesis_Entrega3_Final.md/.docx/.pdf`, opcionalmente cronometrar retrabajo humano o réplica adicional del benchmark, y preparar diapositivas de sustentación.
+- [x] **Sprint 4 (DevOps, Arnés y Evaluación):** `requirements.txt`, `run.sh`, `scripts/run_all.py`, `.github/workflows/ci.yml`, `main.py`, `pyproject.toml`, arnés `test_agent_harness.py` (4 pruebas), $\Delta T = 79{,}04\%$ (resultado preliminar sobre referencia paramétrica). Total repositorio: **65 pruebas automatizadas pasando (4 arnés + 19 docx + 30 retail + 12 todo_list) más 10/10 en batería ciega de caos**.
+- [x] **Entrega 2 Auditada (`.docx`):** `Entregables/SDLC-AI_Tesis_Entrega2.docx` compilado con Tabla de Contenidos, 10 figuras a 300 DPI, 6 tablas con bordes negros APA 7, 11 referencias verificadas y orden APA 7 (`# REFERENCIAS` seguido de `# ANEXOS`).
+- [x] **Entrega 3 Final y Hardening OWASP:** Monografía consolidada (`SDLC-AI_Tesis_Entrega3_Final.md/.docx/.pdf`), experimento A/B $n=3$ + retrabajo cronometrado (`155,69 s`), reorganización multiproyecto completa en `case_studies/`, CI con mínimo privilegio (`permissions: contents: read`) y endurecimiento OWASP (cabeceras HTTP, anti-*path traversal* y anti-*formula injection* en Excel).
 
 ### 4.2 Subproyecto `docx_to_markdown`
 
 - Estado: **COMPLETED**.
 - Artefactos: `spec.md`, `plan.md`, código modular, tests, manifiesto y salida
   Markdown real.
-- Resultado verificado: 18/18 pruebas, Pylint 10/10, cobertura total 95%,
-  conversión E2E exitosa y fuente DOCX inmutable.
+- Resultado verificado: 19/19 pruebas, Pylint 10/10, cobertura total 97%,
+  conversión E2E exitosa, guardarraíl anti-*path traversal* y fuente DOCX inmutable.
 
 ---
 

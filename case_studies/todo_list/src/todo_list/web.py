@@ -26,6 +26,15 @@ from todo_list.service import TaskFilter, TaskService
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8082
 MAX_JSON_BODY_BYTES = 1_048_576
+SECURITY_HEADERS: Tuple[Tuple[str, str], ...] = (
+    ("X-Content-Type-Options", "nosniff"),
+    ("X-Frame-Options", "DENY"),
+    ("Referrer-Policy", "no-referrer"),
+)
+STATIC_CSP_HEADER: Tuple[str, str] = (
+    "Content-Security-Policy",
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'",
+)
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 DEFAULT_DATA_PATH = (
     Path(__file__).resolve().parent.parent.parent / "data" / "tasks.json"
@@ -299,6 +308,8 @@ class TodoWebApp:
             ("Content-Type", mime),
             ("Content-Length", str(len(body))),
             ("Cache-Control", "no-store"),
+            *SECURITY_HEADERS,
+            STATIC_CSP_HEADER,
         ]
         status_line = f"{HTTPStatus.OK.value} {HTTPStatus.OK.phrase}"
         start_response(status_line, headers)
@@ -360,6 +371,7 @@ class TodoWebApp:
             ("Content-Type", "application/json; charset=utf-8"),
             ("Content-Length", str(len(encoded))),
             ("Cache-Control", "no-store"),
+            *SECURITY_HEADERS,
         ]
         status_line = f"{status.value} {status.phrase}"
         start_response(status_line, headers)
