@@ -566,10 +566,53 @@ def postprocess_apa_typography(docx_out: Path) -> None:
 
     landscape_count = apply_landscape_sections_for_wide_tables(doc)
 
+    cover_split_prefixes = (
+        "Caso de Estudio:",
+        "Estudiante:",
+        "Asesor Metodológico y Temático:",
+    )
+
     for p in doc.paragraphs:
         txt = p.text.strip()
+        sname = p.style.name or ""
 
-        if p.style.name.startswith("Heading"):
+        if sname in ("Title", "Subtitle", "Author", "Date"):
+            p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.first_line_indent = Inches(0)
+            p.paragraph_format.line_spacing = 1.15
+            p_pr = p._p.get_or_add_pPr()
+            cs_el = p_pr.find(qn("w:contextualSpacing"))
+            if cs_el is None:
+                cs_el = OxmlElement("w:contextualSpacing")
+                p_pr.append(cs_el)
+            cs_el.set(qn("w:val"), "0")
+
+            if sname in ("Subtitle", "Author"):
+                for prefix in cover_split_prefixes:
+                    if txt.startswith(prefix) and len(txt) > len(prefix):
+                        rest = txt[len(prefix):].strip()
+                        p.clear()
+                        r1 = p.add_run(prefix)
+                        r1.bold = True
+                        r1.add_break()
+                        r2 = p.add_run(rest)
+                        r2.bold = True
+                        break
+
+            if sname == "Title":
+                p.paragraph_format.space_before = Pt(20)
+                p.paragraph_format.space_after = Pt(26)
+            elif sname == "Subtitle":
+                p.paragraph_format.space_before = Pt(0)
+                p.paragraph_format.space_after = Pt(52)
+            elif sname == "Author":
+                p.paragraph_format.space_before = Pt(0)
+                p.paragraph_format.space_after = Pt(48)
+            elif sname == "Date":
+                p.paragraph_format.space_before = Pt(0)
+                p.paragraph_format.space_after = Pt(0)
+
+        if sname.startswith("Heading"):
             p.paragraph_format.keep_with_next = True
             p.paragraph_format.first_line_indent = Inches(0)
             if p.style.name == "Heading 1":
