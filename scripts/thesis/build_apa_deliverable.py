@@ -16,6 +16,7 @@ Uso:
 
 from __future__ import annotations
 
+from copy import deepcopy
 import os
 import re
 import subprocess
@@ -156,14 +157,23 @@ def unify_typography(doc: docx.Document) -> None:
                     rfonts.set(qn("w:hAnsi"), SERIF_FONT)
                     rfonts.set(qn("w:cs"), SERIF_FONT)
 
-    # Normalizar todos los runs del cuerpo (incluyendo dentro de sdt/tablas)
-    for r_el in doc.element.body.xpath(".//w:r"):
-        rstyle = r_el.find("./w:rPr/w:rStyle", r_el.nsmap)
-        style_val = rstyle.get(qn("w:val")) if rstyle is not None else ""
-        if style_val in mono_styles or "Verbatim" in style_val or "Code" in style_val:
-            _set_run_font(r_el, MONO_FONT, color_hex="000000")
-        else:
-            _set_run_font(r_el, SERIF_FONT, color_hex="000000")
+    # Normalizar todos los runs del cuerpo y encabezados/pies de página
+    target_roots = [doc.element.body]
+    seen_hdr_ftr = set()
+    for sec in doc.sections:
+        for container in (sec.header, sec.footer):
+            if container is not None and id(container._element) not in seen_hdr_ftr:
+                seen_hdr_ftr.add(id(container._element))
+                target_roots.append(container._element)
+
+    for root_el in target_roots:
+        for r_el in root_el.xpath(".//w:r"):
+            rstyle = r_el.find("./w:rPr/w:rStyle", r_el.nsmap)
+            style_val = rstyle.get(qn("w:val")) if rstyle is not None else ""
+            if style_val in mono_styles or "Verbatim" in style_val or "Code" in style_val:
+                _set_run_font(r_el, MONO_FONT, color_hex="000000")
+            else:
+                _set_run_font(r_el, SERIF_FONT, color_hex="000000")
 
 
 def _set_border_element(parent: OxmlElement, edge: str, val: str, sz: str = "8", color: str = "000000") -> None:
@@ -191,36 +201,44 @@ def _compute_column_widths_dxa(table: docx.table.Table, total_width_dxa: int) ->
 
     for c_idx in range(ncols):
         col_texts: List[str] = []
-        has_mono = False
         has_omath = False
         has_pm = False
-        for row in table.rows:
+        col_max_token_dxa = 540
+        for r_idx, row in enumerate(table.rows):
             cell = row.cells[c_idx]
-            eff_txt = "".join(cell._tc.itertext()).strip()
+            eff_txt = "".join(
+                t_el.text or "" for t_el in cell._tc.xpath(".//*[local-name()='t']")
+            ).strip()
             col_texts.append(eff_txt)
             if "±" in eff_txt:
                 has_pm = True
             if cell._tc.xpath(".//*[local-name()='oMath']"):
                 has_omath = True
+
+            # Medir tokens por run respetando negrita de cabecera y fuente monoespaciada
             for p in cell.paragraphs:
                 for run in p.runs:
                     sname = run.style.name if run.style and run.style.name else ""
-                    if "Verbatim" in sname or "Code" in sname:
-                        has_mono = True
-        char_dxa = 125 if has_mono else 92
-        char_dxas[c_idx] = char_dxa
+                    is_mono = "Verbatim" in sname or "Code" in sname
+                    r_txt = run.text or ""
+                    if not r_txt.strip():
+                        continue
+                    per_char = 116 if is_mono else (104 if (r_idx == 0 or run.bold) else 92)
+                    for tok in re.split(r"[\s/]+", r_txt.strip()):
+                        if tok:
+                            tok_len = min(len(tok), 30)
+                            col_max_token_dxa = max(col_max_token_dxa, tok_len * per_char)
+
+            # Respaldo sobre texto completo de la celda (ej. paréntesis pegados a código)
+            for tok in eff_txt.split():
+                if "_" in tok or "." in tok:
+                    tok_len = min(len(tok), 30)
+                    col_max_token_dxa = max(col_max_token_dxa, tok_len * 114)
+
         if col_texts:
-            tokens = [tok for txt in col_texts for tok in re.split(r"[\s/]+", txt) if tok]
-            space_tokens = [tok for txt in col_texts for tok in txt.split() if tok]
-            longest_tok = max((len(tok) for tok in tokens), default=4)
-            longest_ident = max(
-                (len(tok) for tok in space_tokens if "_" in tok or "." in tok),
-                default=longest_tok,
-            )
-            effective_tok = min(max(longest_tok, longest_ident), 26)
-            floor_w = max(720, effective_tok * char_dxa + 180)
+            floor_w = max(720, col_max_token_dxa + 180)
             if has_omath:
-                floor_w = max(floor_w, 1180)
+                floor_w = max(floor_w, 1220)
             if has_pm:
                 floor_w = max(floor_w, 1650)
             floor_widths[c_idx] = floor_w
@@ -265,7 +283,10 @@ def _is_wide_table(table: docx.table.Table) -> bool:
     return False
 
 
-def _make_sect_pr_xml(landscape: bool) -> OxmlElement:
+def _make_sect_pr_xml(
+    landscape: bool,
+    hdr_ftr_refs: List[OxmlElement] | None = None,
+) -> OxmlElement:
     if landscape:
         xml = (
             f'<w:sectPr {nsdecls("w")}>'
@@ -282,22 +303,33 @@ def _make_sect_pr_xml(landscape: bool) -> OxmlElement:
             'w:header="720" w:footer="720" w:gutter="0"/>'
             '</w:sectPr>'
         )
-    return parse_xml(xml)
+    sect_el = parse_xml(xml)
+    for ref_el in hdr_ftr_refs or []:
+        sect_el.insert(0, deepcopy(ref_el))
+    return sect_el
 
 
-def _insert_section_break_after(el: OxmlElement, landscape_prev_section: bool) -> None:
+def _insert_section_break_after(
+    el: OxmlElement,
+    landscape_prev_section: bool,
+    hdr_ftr_refs: List[OxmlElement] | None = None,
+) -> None:
     """Inserta un párrafo de salto de sección inmediatamente después del elemento dado."""
     p = parse_xml(f'<w:p {nsdecls("w")}><w:pPr/></w:p>')
     p_pr = p.find(qn("w:pPr"))
-    p_pr.append(_make_sect_pr_xml(landscape_prev_section))
+    p_pr.append(_make_sect_pr_xml(landscape_prev_section, hdr_ftr_refs))
     el.addnext(p)
 
 
-def _insert_section_break_before(el: OxmlElement, landscape_prev_section: bool) -> None:
+def _insert_section_break_before(
+    el: OxmlElement,
+    landscape_prev_section: bool,
+    hdr_ftr_refs: List[OxmlElement] | None = None,
+) -> None:
     """Inserta un párrafo de salto de sección inmediatamente antes del elemento dado."""
     p = parse_xml(f'<w:p {nsdecls("w")}><w:pPr/></w:p>')
     p_pr = p.find(qn("w:pPr"))
-    p_pr.append(_make_sect_pr_xml(landscape_prev_section))
+    p_pr.append(_make_sect_pr_xml(landscape_prev_section, hdr_ftr_refs))
     el.addprevious(p)
 
 
@@ -318,6 +350,14 @@ def _has_visible_content_after(el: OxmlElement) -> bool:
 def apply_landscape_sections_for_wide_tables(doc: docx.Document) -> int:
     """Envuelve las tablas anchas (incluyendo su etiqueta 'Tabla N', título y nota) en secciones horizontales."""
     body = doc.element.body
+    base_sect_pr = body.find(qn("w:sectPr"))
+    hdr_ftr_refs: List[OxmlElement] = []
+    if base_sect_pr is not None:
+        hdr_ftr_refs = [
+            deepcopy(child)
+            for child in base_sect_pr
+            if child.tag in (qn("w:headerReference"), qn("w:footerReference"))
+        ]
     wide_tables = [t for t in doc.tables if _is_wide_table(t)]
     count = 0
     last_section_is_landscape = False
@@ -367,9 +407,13 @@ def apply_landscape_sections_for_wide_tables(doc: docx.Document) -> int:
                 for run in nota_p.runs:
                     run.font.size = Pt(10.5)
 
-        _insert_section_break_before(start_el, landscape_prev_section=False)
+        _insert_section_break_before(
+            start_el, landscape_prev_section=False, hdr_ftr_refs=hdr_ftr_refs
+        )
         if _has_visible_content_after(end_el):
-            _insert_section_break_after(end_el, landscape_prev_section=True)
+            _insert_section_break_after(
+                end_el, landscape_prev_section=True, hdr_ftr_refs=hdr_ftr_refs
+            )
             last_section_is_landscape = False
         else:
             last_section_is_landscape = True

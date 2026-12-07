@@ -153,6 +153,11 @@ def check_layer_3() -> list[str]:
     if non_conforming_fonts:
         errors.append(f"Fuentes no unificadas encontradas en runs: {sorted(non_conforming_fonts)}")
 
+    # 2b. Numeración de página APA 7 presente en todas las secciones del DOCX
+    for sec_idx, sec in enumerate(doc.sections, start=1):
+        if not sec._sectPr.findall(qn("w:headerReference")):
+            errors.append(f"Sección {sec_idx} carece de w:headerReference para paginación APA 7.")
+
     # 3. Verificación sobre PDF: citas APA en español, Colombia/Bogotá capitalizados y páginas en índices
     pdf_txt = subprocess.check_output(["pdftotext", str(PDF_PATH), "-"], text=True)
     if "7th ed." in pdf_txt or "9th ed." in pdf_txt:

@@ -69,53 +69,36 @@
 
 ```text
 <REPO_ROOT>/
-├── .agents/
-│   └── skills/
-│       ├── python_architect/SKILL.md          # Estándares PEP 484, SOLID y tipado
-│       └── retail_strategist/SKILL.md         # Heurísticas de moda en Colombia y SKU MODELO-TALLA-COLOR
+├── .agents/skills/                            # Catálogo de 11 habilidades modulares
+│   ├── python_architect/SKILL.md              # Estándares PEP 484, SOLID y tipado
+│   └── retail_strategist/SKILL.md             # Heurísticas de moda en Colombia y SKU MODELO-TALLA-COLOR
+├── .github/workflows/ci.yml                   # CI multiplataforma (Ubuntu + Windows, Python 3.11/3.12)
 ├── .opencode/
-│   ├── agents/
-│   │   ├── coordinator.md                     # Agente Coordinador (Día 3)
-│   │   ├── planner.md                         # Agente Planificador EARS
-│   │   ├── implementer.md                     # Agente Desarrollador
-│   │   ├── reviewer.md                        # Agente Revisor / QA Loop
-│   │   ├── analyst.json, auditor.json, ...    # Definiciones de roles
-│   └── commands/
-│       └── feature.md                         # Comando de especificación SDD
-├── data/
-│   └── synthetic_retail_data.csv              # 450 SKUs en 5 ciudades colombianas
+│   ├── agents/                                # Descriptores de roles (coordinator, planner, implementer, reviewer, *.json)
+│   └── commands/                              # Comandos (/feature, /status, /approve-spec)
 ├── docs/
 │   ├── constitution.md                        # Leyes inmutables y Quality Gates
-│   ├── SDLC-AI_Tesis_Entrega1.md              # Capítulos 1 a 4
-│   ├── SDLC-AI_Tesis_Entrega2.md              # Capítulos 1 a 6
-│   └── SDLC-AI_Tesis_Entrega3_Final.md        # Monografía completa (Capítulos 1 a 8)
-├── logs/
-│   ├── executive_report.md                    # Reporte narrativo generado
-│   └── execution_metrics.json                 # Métricas de telemetría y Delta T
-├── specs/
-│   ├── sprint_01_ingestion/                   # spec.md, audit_report.md, plan.md
-│   ├── sprint_02_alerts/                      # spec.md, audit_report.md, plan.md
-│   ├── sprint_03_gemini/                      # spec.md, audit_report.md, plan.md
-│   └── sprint_04_devops/                      # spec.md, audit_report.md, plan.md
-├── src/
-│   ├── data_ingestion.py
-│   ├── kpi_calculator.py
-│   ├── alert_engine.py
-│   ├── gemini_reporter.py
-│   └── main.py
+│   ├── antigravity_cli_runbook.md             # Manual operativo del arnés Antigravity CLI
+│   ├── agent_efficiency_benchmark.md          # Diseño y resultados del benchmark A/B
+│   ├── CONTEXTO_PROYECTO.md                   # Documento maestro de estado y parametrización
+│   └── GITHUB_WORKFLOW.md                     # Guía de flujo Git y publicación
+├── scripts/
+│   ├── run_all.py                             # Orquestador multiplataforma de Quality Gates
+│   ├── validate_agent_harness.py              # Validador de contratos del arnés
+│   └── thesis/                                # Scripts de figuras, métricas ágiles y auditoría APA 7
 ├── tests/
-│   ├── test_ingestion.py
-│   ├── test_kpi.py
-│   ├── test_alert_engine.py
-│   ├── test_reporter.py
-│   └── test_main.py
+│   └── test_agent_harness.py                  # Suite de 4 pruebas de gobernanza del arnés
+├── case_studies/
+│   ├── docx_to_markdown/                      # Validación base CLI (19 pruebas, 97% cov, Pylint 10/10)
+│   ├── retail_inventory/                      # Caso principal retail (30 pruebas, 90% cov, Macro F1 0.9606)
+│   └── todo_list/                             # App Web local Sesión B1 (12 pruebas, 97% cov, Pylint 10/10)
+├── benchmarks/todo_list/                      # Experimento controlado A/B (n = 3 réplicas + retrabajo)
+├── Entregables/                               # Documentos locales (Tesis .docx/.pdf y Presentación .pptx, excluidos de Git)
 ├── AGENTS.md                                  # Contratos de transición agéntica
+├── ANTIGRAVITY.md                             # Máquina de estados y handoffs mínimos
 ├── MEMORY.md                                  # Estado de avance y bitácora
-├── README.md                                  # Documentación del repositorio
-├── run.sh                                     # Script automatizado de ejecución y verificación
-├── SDLC-AI_Tesis_Entrega1.docx / .pdf         # Entregable oficial 1 compilado
-├── SDLC-AI_Tesis_Entrega2.docx / .pdf         # Entregable oficial 2 compilado
-└── SDLC-AI_Tesis_Entrega3_Final.docx / .pdf   # Entregable final monografía compilado
+├── README.md                                  # Documentación principal del repositorio
+└── run.sh                                     # Orquestador Bash multiproyecto
 ```
 
 ---
@@ -123,24 +106,29 @@
 ## 4. CÓMO PROBAR LOS AGENTES Y EL SISTEMA
 
 ### A. Ejecución del Arnés Completo de Verificación
-Para correr en un solo paso la suite de pruebas unitarias, el cálculo de cobertura, la auditoría estática con Pylint y la ejecución E2E del pipeline:
+Para correr en un solo paso la suite de pruebas unitarias, el cálculo de cobertura, la auditoría estática con Pylint y la ejecución E2E de todos los proyectos:
 
 ```bash
 cd <REPO_ROOT>
-./run.sh
+python3 scripts/run_all.py all
+# o en entornos POSIX/Bash:
+./run.sh all
 ```
 
-### B. Pruebas Granulares por Componente
+### B. Pruebas Granulares del Caso Retail (`case_studies/retail_inventory`)
 1. **Ejecutar pruebas unitarias con reporte de cobertura detallado por línea:**
    ```bash
+   cd case_studies/retail_inventory
    PYTHONPATH=. pytest --cov=src --cov-report=term-missing tests/
    ```
 2. **Ejecutar auditoría de código con Pylint:**
    ```bash
-   PYTHONPATH=. pylint src/*.py
+   cd case_studies/retail_inventory
+   PYTHONPATH=. pylint src/
    ```
 3. **Ejecutar solo el motor analítico sobre un dataset alternativo:**
    ```bash
+   cd case_studies/retail_inventory
    PYTHONPATH=. python3 src/main.py data/otro_dataset.csv
    ```
 
@@ -205,14 +193,8 @@ Los valores paramétricos fijados en el anteproyecto aprobado y codificados en `
 
 ---
 
-## 6. ELEMENTOS PENDIENTES / PRÓXIMOS PASOS OPCIONALES
-Aunque los entregables del Trabajo de Grado están al 100% (código, pruebas y monografía de 8 capítulos compilada en DOCX y PDF):
-1. **Presentación y Diapositivas para la Sustentación Oral:**
-   - Crear una presentación en PowerPoint (`.pptx`) con la síntesis del problema, metodología agéntica, resultados cuantitativos y lecciones aprendidas.
-2. **Prueba con Datos Reales de Retail (ERP):**
-   - El sistema actualmente funciona con 450 SKUs sintéticos calibrados. Puede conectarse a un extracto real de SAP, SIIGO o PosBerry adaptando las columnas del CSV.
-3. **Pipeline CI/CD en GitHub Actions:**
-   - Opcionalmente se puede crear `.github/workflows/quality_gate.yml` para ejecutar `./run.sh` automáticamente en cada `git push`.
+## 6. HITOS DE CIERRE Y TRABAJOS FUTUROS OPCIONALES
+Los entregables del Trabajo de Grado se encuentran completados al 100 % (código multiproyecto, 65 pruebas automatizadas, integración continua en `.github/workflows/ci.yml`, monografía compilada en DOCX/PDF y presentación de sustentación `.pptx` en `Entregables/`). Como extensión futura fuera del alcance actual queda la conexión con extractos reales de sistemas ERP comerciales (SAP, SIIGO o PosBerry) bajo acuerdos de confidencialidad y cumplimiento de la Ley 1581 de 2012.
 
 ---
 

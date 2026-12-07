@@ -29,6 +29,7 @@ case_studies/docx_to_markdown/docs/SDLC-AI_Tesis_Entrega1_convertida.md
 case_studies/docx_to_markdown/docs/assets/
 *.docx
 *.pdf
+*.pptx
 
 # OS/editor files
 .DS_Store

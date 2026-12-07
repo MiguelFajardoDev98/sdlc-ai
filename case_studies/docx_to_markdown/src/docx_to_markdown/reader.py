@@ -1,6 +1,7 @@
 """Lector y extractor semántico de documentos DOCX (Open XML / OOXML)."""
 
 import hashlib
+import re
 import zipfile
 from pathlib import Path
 from typing import List, Optional, Protocol, Tuple
@@ -124,7 +125,8 @@ class DocxReader:
 
             part = doc.part.related_parts[r_id]
             blob_bytes: bytes = part.blob
-            ext = part.content_type.split("/")[-1]
+            raw_ext = part.content_type.split("/")[-1].split("+")[0].lower()
+            ext = re.sub(r"[^a-z0-9]", "", raw_ext) or "bin"
             if ext == "jpeg":
                 ext = "jpg"
 

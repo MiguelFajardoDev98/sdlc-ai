@@ -25,7 +25,11 @@ def test_domain_skills_have_minimal_contract():
             encoding="utf-8"
         )
         assert content.startswith("---\n")
-        assert all(section in content for section in REQUIRED_SKILL_SECTIONS if section != "## Entrada mínima" or skill_name == "web_engineering")
+        assert all(
+            section in content
+            for section in REQUIRED_SKILL_SECTIONS
+            if section != "## Entrada mínima" or skill_name == "web_engineering"
+        )
         assert "## Guardrails" in content
 
 

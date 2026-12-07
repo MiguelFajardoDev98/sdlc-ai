@@ -7,7 +7,12 @@ from pathlib import Path
 import pytest
 
 from docx_to_markdown.converter import DocxConverter
-from docx_to_markdown.models import ConversionConfig
+from docx_to_markdown.models import (
+    ConversionConfig,
+    DocumentElement,
+    ElementType,
+    ExtractedImage,
+)
 
 
 def test_converter_sample_document(sample_docx_fixture: Path, tmp_path: Path) -> None:
@@ -73,13 +78,28 @@ def test_converter_with_images(docx_with_image_fixture: Path, tmp_path: Path) ->
 def test_converter_blocks_assets_path_traversal(
     docx_with_image_fixture: Path, tmp_path: Path
 ) -> None:
-    """Verifica que assets_dir_name no permita escribir imágenes fuera del directorio de salida."""
+    """Verifica que ni assets_dir_name ni img.filename permitan escribir fuera de la salida."""
     out_md = tmp_path / "out" / "doc.md"
     cfg = ConversionConfig(extract_images=True, assets_dir_name="../../escape")
     converter = DocxConverter(config=cfg)
 
     with pytest.raises(ValueError, match="fuera de la ruta de salida"):
         converter.convert(docx_with_image_fixture, out_md)
+
+    safe_converter = DocxConverter(config=ConversionConfig(extract_images=True))
+    malicious_el = DocumentElement(
+        element_type=ElementType.IMAGE,
+        content=ExtractedImage(
+            filename="../evil.png",
+            data=b"bad",
+            rel_path="assets/../evil.png",
+            sha256="00",
+        ),
+    )
+    with pytest.raises(ValueError, match="inválido"):
+        safe_converter._save_images(  # pylint: disable=protected-access
+            [malicious_el], tmp_path / "out"
+        )
 
 
 def test_converter_real_document(tmp_path: Path) -> None:

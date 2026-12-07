@@ -56,19 +56,21 @@ Antes de ejecutar agentes, confirma que el producto de referencia está sano:
 
 ```bash
 chmod +x run.sh
-./run.sh
+./run.sh all
+# o multiplataforma:
+python3 scripts/run_all.py all
 ```
 
 Resultado esperado:
 
-- 26 pruebas exitosas.
-- Cobertura global igual o superior a 80%; actualmente el baseline esperado es
-  87%.
-- Pylint igual o superior a 7.0; actualmente el baseline esperado es 10.0.
-- Pipeline E2E exitoso sobre `data/synthetic_retail_data.csv`.
-- Actualización de:
-  - `logs/executive_report.md`
-  - `logs/execution_metrics.json`
+- 65 pruebas automatizadas exitosas (4 del arnés raíz + 19 `docx_to_markdown` + 30 `retail_inventory` + 12 `todo_list`) más batería ciega 10/10.
+- Cobertura igual o superior a 80% en cada caso de estudio (actualmente: 97% en `docx_to_markdown`, 90% en `retail_inventory` y 97% en `todo_list`).
+- Pylint igual o superior a 7.0; actualmente certificado en 10.00/10.0 en los tres casos de estudio.
+- Pipeline E2E exitoso sobre `case_studies/retail_inventory/data/synthetic_retail_data.csv`.
+- Actualización en `case_studies/retail_inventory/logs/` de:
+  - `executive_report.md`
+  - `execution_metrics.json`
+  - `reporte_reposicion_inventario.xlsx`
 
 Si falla esta etapa, no ejecutes el benchmark agéntico. Corrige primero el
 baseline y registra el fallo antes de continuar.
@@ -250,12 +252,11 @@ Acepta el arnés optimizado únicamente si:
 
 ## 6. Comandos de validación posterior
 
-Después de cada cambio:
+Después de cada cambio (desde la raíz o dentro del subproyecto correspondiente):
 
 ```bash
-PYTHONPATH=. pytest --cov=src --cov-report=term-missing tests/
-python3 -m pylint src/
-./run.sh
+python3 scripts/run_all.py all
+./run.sh all
 ```
 
 Valida también los contratos del arnés:

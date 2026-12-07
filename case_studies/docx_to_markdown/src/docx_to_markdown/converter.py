@@ -59,7 +59,12 @@ class DocxConverter:  # pylint: disable=too-few-public-methods
 
         for img in images:
             if isinstance(img, ExtractedImage):
-                dest_file = assets_dir / img.filename
+                safe_name = Path(img.filename).name
+                dest_file = (assets_dir / safe_name).resolve()
+                if dest_file.parent != assets_dir or safe_name != img.filename:
+                    raise ValueError(
+                        f"Nombre de archivo de imagen inválido: {img.filename}"
+                    )
                 dest_file.write_bytes(img.data)
 
     def _write_manifest(
